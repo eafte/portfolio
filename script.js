@@ -65,7 +65,7 @@
 
   function updateThemeColor(theme) {
     if (!themeColor) return;
-    themeColor.setAttribute("content", theme === "dark" ? "#0b1210" : "#f5f5ec");
+    themeColor.setAttribute("content", theme === "dark" ? "#15171c" : "#fbfaf7");
   }
 
   function applyTheme(theme) {
@@ -161,26 +161,16 @@
   // ---------- Scroll controls ----------
   const header = document.querySelector(".header");
   const toTop = document.getElementById("toTop");
-  const floatingContact = document.querySelector(".floatingContact");
-  const contactSection = document.getElementById("contact");
   const motionPreference =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  if (header || toTop || floatingContact) {
+  if (header || toTop) {
     let ticking = false;
     const syncScrollControls = () => {
       if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
       const showAfter = Math.max(window.innerHeight * 1.2, 600);
       if (toTop) {
         toTop.classList.toggle("is-visible", window.scrollY > showAfter);
-      }
-      if (floatingContact) {
-        const rect = contactSection && contactSection.getBoundingClientRect();
-        const overContact = rect && rect.top < window.innerHeight && rect.bottom > 0;
-        floatingContact.classList.toggle(
-          "is-visible",
-          window.scrollY > showAfter && !overContact
-        );
       }
       ticking = false;
     };
@@ -202,29 +192,6 @@
       const brand = document.querySelector(".brand");
       if (brand) brand.focus({ preventScroll: true });
     });
-  }
-
-  // ---------- Scroll reveal ----------
-  const sections = document.querySelectorAll(".section, .metrics");
-
-  if (!(motionPreference && motionPreference.matches) && "IntersectionObserver" in window) {
-    sections.forEach((s) => s.classList.add("reveal"));
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            io.unobserve(entry.target);
-          }
-        }
-      },
-      { root: null, threshold: 0.1, rootMargin: "0px 0px -8% 0px" }
-    );
-
-    sections.forEach((s) => io.observe(s));
-  } else {
-    sections.forEach((s) => s.classList.add("is-visible"));
   }
 
   // ---------- Navigation Scrollspy ----------
