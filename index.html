@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#fbfaf7">
+    <meta name="theme-color" content="#faf8f4">
 
     <script>
       // Resolve the theme before first paint: a returning visitor keeps their
@@ -19,32 +19,32 @@
           : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
         if (theme === "dark") root.setAttribute("data-theme", "dark");
         var tc = document.querySelector('meta[name="theme-color"]');
-        if (tc) tc.setAttribute("content", theme === "dark" ? "#15171c" : "#fbfaf7");
+        if (tc) tc.setAttribute("content", theme === "dark" ? "#1c191b" : "#faf8f4");
       })();
     </script>
 
-    <title>Md Eaftekhirul Islam | Software Engineering &amp; Security</title>
+    <title>Md Eaftekhirul Islam | Software Engineering &amp; AI Evaluation</title>
     <meta name="description"
-        content="Md Eaftekhirul Islam studies software engineering at Zhengzhou University. Explore his Python tools, Linux security lab and TypeScript applications.">
+        content="Md Eaftekhirul Islam studies software engineering at Zhengzhou University. His work covers AI evaluation, Python tooling and Linux security.">
 
-    <meta property="og:title" content="Md Eaftekhirul Islam | Software Engineering &amp; Security">
+    <meta property="og:title" content="Md Eaftekhirul Islam | Software Engineering &amp; AI Evaluation">
     <meta property="og:description"
-        content="Md Eaftekhirul Islam studies software engineering at Zhengzhou University. Explore his Python tools, Linux security lab and TypeScript applications.">
+        content="Md Eaftekhirul Islam studies software engineering at Zhengzhou University. His work covers AI evaluation, Python tooling and Linux security.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://eafte.github.io/portfolio/">
-    <meta property="og:image" content="https://eafte.github.io/portfolio/assets/og-card.png?v=3">
+    <meta property="og:image" content="https://eafte.github.io/portfolio/assets/og-card.png?v=4">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Md Eaftekhirul Islam - Software Engineering, Zhengzhou University">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Md Eaftekhirul Islam | Software Engineering &amp; Security">
+    <meta name="twitter:title" content="Md Eaftekhirul Islam | Software Engineering &amp; AI Evaluation">
     <meta name="twitter:description"
-        content="Md Eaftekhirul Islam studies software engineering at Zhengzhou University. Explore his Python tools, Linux security lab and TypeScript applications.">
-    <meta name="twitter:image" content="https://eafte.github.io/portfolio/assets/og-card.png?v=3">
+        content="Md Eaftekhirul Islam studies software engineering at Zhengzhou University. His work covers AI evaluation, Python tooling and Linux security.">
+    <meta name="twitter:image" content="https://eafte.github.io/portfolio/assets/og-card.png?v=4">
     <meta name="twitter:image:alt" content="Md Eaftekhirul Islam, Software Engineering at Zhengzhou University">
     <link rel="canonical" href="https://eafte.github.io/portfolio/">
 
-    <link rel="stylesheet" href="styles.css?v=78">
+    <link rel="stylesheet" href="styles.css?v=79">
     <link rel="preload" as="image" href="assets/photo.jpg" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +62,7 @@
         "@context": "https://schema.org",
         "@type": "ProfilePage",
         "url": "https://eafte.github.io/portfolio/",
-        "name": "Md Eaftekhirul Islam | Software Engineering & Security",
+        "name": "Md Eaftekhirul Islam | Software Engineering & AI Evaluation",
         "mainEntity": {
           "@type": "Person",
           "name": "Md Eaftekhirul Islam",
@@ -148,8 +148,8 @@
         <section class="intro container" id="top" aria-labelledby="name">
             <div>
                 <h1 id="name">Md Eaftekhirul Islam</h1>
-                <p>I'm a software engineering student at Zhengzhou University. I build Python tools for security testing and TypeScript applications for an electrical supplier.</p>
-                <p>In my <a href="#p-ml-host-hardening">Linux lab</a>, a scan showed two open ports before and after I hardened the server. The count hid the important change. Clients could reach nginx, but they could no longer connect directly to the Python service.</p>
+                <p>I'm a software engineering student at Zhengzhou University. I’m interested in what makes AI systems reliable.</p>
+                <p>I built <a href="#p-llm-guard-bench">LLM Guard Bench</a> to compare how language models respond to the same prompt. When the answers differ, I want to know how much of that difference comes from the context the model saw and how much comes from the system it ran on.</p>
                 <div class="introLinks">
                     <a href="Md-Eaftekhirul-Islam-CV.pdf?v=2" download>Download CV ↓</a>
                     <a href="https://github.com/eafte">GitHub ↗</a>
@@ -157,20 +157,6 @@
                     <a href="mailto:eafte1@outlook.com">Email</a>
                 </div>
             </div>
-            <figure class="lab">
-                <figcaption>ML Host Hardening <span>Ubuntu 24.04 VM</span></figcaption>
-                <table>
-                    <thead><tr><th scope="col">Check</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Open TCP ports</th><td>22, 8000</td><td>22, 80</td></tr>
-                        <tr><th scope="row">Port 8000</th><td>Open</td><td>Filtered</td></tr>
-                        <tr><th scope="row">Lynis index</th><td>61</td><td>71</td></tr>
-                        <tr><th scope="row">systemd exposure</th><td>9.2</td><td>1.4</td></tr>
-                    </tbody>
-                </table>
-                <p>Higher is better for the Lynis index. Lower is better for systemd exposure. Both scores describe this lab VM.</p>
-                <a href="https://github.com/eafte/ml-host-hardening/blob/main/docs/REPORT.md">Read the lab report ↗</a>
-            </figure>
         </section>
 
         <!-- ============ WORK ============ -->
@@ -184,16 +170,17 @@
 
                 <div class="work">
                     <article class="feature" id="p-llm-guard-bench">
-                        <div class="feature__head">
+                        <div>
                             <span class="feature__no">01</span>
-                            <span class="feature__tag">Featured</span>
+                            <h3 class="feature__title">LLM Guard Bench</h3>
+                            <p class="feature__tagline">Private research prototype</p>
+                            <ul class="tags" aria-label="Tech stack"><li>Python</li><li>asyncio</li><li>SQLite</li><li>JSONL</li></ul>
                         </div>
-                        <h3 class="feature__title">LLM Guard Bench</h3>
-                        <p class="feature__tagline">I built a Python command-line tool for comparing language model responses. It schedules requests, stores the replies and records how each one was scored.</p>
-                        <p class="result">A timeout and a refusal can look identical in a summary if both count as failed requests. I keep execution errors separate from model verdicts so the report shows which responses could actually be evaluated.</p>
-                        <p class="result"><strong>Software tests</strong> · 1,077 pytest cases passed in a December 2026 run. These tests check the software. The accuracy of the automated judge remains unverified.</p>
-                        <ul class="tags" aria-label="Tech stack"><li>Python</li><li>asyncio</li><li>SQLite</li><li>JSONL</li></ul>
-                        <p class="result">Private research prototype</p>
+                        <div class="case">
+                            <p>A model refuses a request. Another request times out. Both leave me without the answer I asked for, but only one tells me anything about the model’s behaviour.</p>
+                            <p>I built a command-line tool that keeps execution errors separate from model verdicts. It saves each reply with its score so I can trace a summary back to individual responses.</p>
+                            <p>In December 2026, 1,077 pytest cases passed. They check the software. I still need to verify how accurately the automated judge scores responses.</p>
+                        </div>
                     </article>
 
                     <div class="work__grid">
@@ -205,9 +192,7 @@
                             </div>
                             <h3 class="project__title">ML Host Hardening</h3>
                             <p class="project__tagline">
-                                Hardening a FastAPI inference service on Ubuntu 24.04 with nginx, a
-                                no-login service account, a default-deny firewall, and a systemd
-                                sandbox - measured before and after.
+                                I put a FastAPI service behind nginx on an Ubuntu lab VM. Two TCP ports were open before and after the change, but clients could no longer reach the app directly.
                             </p>
                             <ul class="tags" aria-label="Tech stack">
                                 <li>Ubuntu 24.04</li>
@@ -222,13 +207,13 @@
                                 <summary class="project__moreSummary"><span class="project__moreTitle">How it works</span><span class="project__moreHint" aria-hidden="true"></span></summary>
                                 <ul class="bullets">
                                     <li>Open TCP ports changed from 22 and 8000 to 22 and 80; nginx forwards only two routes</li>
-                                    <li>Raised the Lynis hardening index from 61 to 71 and cut the systemd exposure score from 9.2 to 1.4</li>
+                                    <li>The Lynis hardening index rose from 61 to 71</li>
                                     <li>Live sysctl checks found two settings quietly overridden by apport and UFW</li>
                                 </ul>
                             </details>
                             <div class="project__foot">
                                 <p class="result">
-                                    <strong>Result:</strong> the app now sits behind nginx. The lab still uses plain HTTP, so transport encryption remains outside this test.
+                                    <strong>Result:</strong> the systemd exposure score fell from 9.2 to 1.4. The lab still uses plain HTTP.
                                 </p>
                                 <div class="linksrow">
                                     <a href="https://github.com/eafte/ml-host-hardening" target="_blank"
@@ -364,7 +349,8 @@
             <div class="container">
                 <header class="sec">
 
-                    <h2 class="sec__title">Course papers</h2>
+                    <h2 class="sec__title">Research interests and coursework</h2>
+                    <p class="sec__lede">While writing about GPU memory limits, I focused on how to fit a model into the available hardware. For graduate study, I want to examine what those engineering choices mean for the reliability of the answers people receive.</p>
 
                 </header>
 
@@ -739,7 +725,7 @@
 
 
 
-    <script src="script.js?v=15"></script>
+    <script src="script.js?v=16"></script>
 </body>
 
 </html>

@@ -65,7 +65,7 @@
 
   function updateThemeColor(theme) {
     if (!themeColor) return;
-    themeColor.setAttribute("content", theme === "dark" ? "#15171c" : "#fbfaf7");
+    themeColor.setAttribute("content", theme === "dark" ? "#1c191b" : "#faf8f4");
   }
 
   function applyTheme(theme) {
