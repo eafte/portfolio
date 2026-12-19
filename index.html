@@ -23,13 +23,13 @@
       })();
     </script>
 
-    <title>Md Eaftekhirul Islam | LLM Security &amp; Software Engineering</title>
+    <title>Md Eaftekhirul Islam | Software Engineering &amp; Security</title>
     <meta name="description"
-        content="Explore Md Eaftekhirul Islam's software projects at Zhengzhou University, including LLM Guard Bench, a Python tool for testing local language models.">
+        content="Md Eaftekhirul Islam studies software engineering at Zhengzhou University. Explore his Python tools, Linux security lab and TypeScript applications.">
 
-    <meta property="og:title" content="Md Eaftekhirul Islam | LLM Security &amp; Software Engineering">
+    <meta property="og:title" content="Md Eaftekhirul Islam | Software Engineering &amp; Security">
     <meta property="og:description"
-        content="Explore Md Eaftekhirul Islam's software projects at Zhengzhou University, including LLM Guard Bench, a Python tool for testing local language models.">
+        content="Md Eaftekhirul Islam studies software engineering at Zhengzhou University. Explore his Python tools, Linux security lab and TypeScript applications.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://eafte.github.io/portfolio/">
     <meta property="og:image" content="https://eafte.github.io/portfolio/assets/og-card.png?v=2">
@@ -37,13 +37,13 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Md Eaftekhirul Islam - Software Engineering, Zhengzhou University">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Md Eaftekhirul Islam | LLM Security &amp; Software Engineering">
+    <meta name="twitter:title" content="Md Eaftekhirul Islam | Software Engineering &amp; Security">
     <meta name="twitter:description"
-        content="Explore Md Eaftekhirul Islam's software projects at Zhengzhou University, including LLM Guard Bench, a Python tool for testing local language models.">
+        content="Md Eaftekhirul Islam studies software engineering at Zhengzhou University. Explore his Python tools, Linux security lab and TypeScript applications.">
     <meta name="twitter:image" content="https://eafte.github.io/portfolio/assets/og-card.png?v=2">
     <link rel="canonical" href="https://eafte.github.io/portfolio/">
 
-    <link rel="stylesheet" href="styles.css?v=77">
+    <link rel="stylesheet" href="styles.css?v=78">
     <link rel="preload" as="image" href="assets/photo.jpg" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,7 +61,7 @@
         "@context": "https://schema.org",
         "@type": "ProfilePage",
         "url": "https://eafte.github.io/portfolio/",
-        "name": "Md Eaftekhirul Islam | LLM Security & Software Engineering",
+        "name": "Md Eaftekhirul Islam | Software Engineering & Security",
         "mainEntity": {
           "@type": "Person",
           "name": "Md Eaftekhirul Islam",
@@ -87,12 +87,10 @@
         },
         "mentions": {
           "@type": "SoftwareSourceCode",
-          "name": "LLM Guard Bench",
-          "programmingLanguage": "Python",
-          "url": "https://eafte.github.io/portfolio/#p-llm-guard-bench",
-          "author": {
-            "@id": "https://eafte.github.io/portfolio/#person"
-          }
+          "name": "ML Host Hardening",
+          "codeRepository": "https://github.com/eafte/ml-host-hardening",
+          "url": "https://eafte.github.io/portfolio/#p-ml-host-hardening",
+          "author": {"@id": "https://eafte.github.io/portfolio/#person"}
         }
       }
     </script>
@@ -149,27 +147,28 @@
         <section class="intro container" id="top" aria-labelledby="name">
             <div>
                 <h1 id="name">Md Eaftekhirul Islam</h1>
-                <p>I study software engineering at Zhengzhou University in China. I build Python tools to test where language models fail.</p>
-                <p>For <a href="#p-llm-guard-bench">LLM Guard Bench</a>, I ran the same five kinds of attacks against four local models. One request timed out. I kept it separate because a timeout tells me nothing about whether the model resisted the attack.</p>
+                <p>I'm a software engineering student at Zhengzhou University. I build Python tools for security testing and TypeScript applications for an electrical supplier.</p>
+                <p>In my <a href="#p-ml-host-hardening">Linux lab</a>, a scan showed two open ports before and after I hardened the server. The count hid the important change. Clients could reach nginx, but they could no longer connect directly to the Python service.</p>
                 <div class="introLinks">
-                    <a href="Md-Eaftekhirul-Islam-CV.pdf" download>Download CV ↓</a>
+                    <a href="Md-Eaftekhirul-Islam-CV.pdf?v=2" download>Download CV ↓</a>
                     <a href="https://github.com/eafte">GitHub ↗</a>
                     <a href="https://www.linkedin.com/in/eaftekhirul/">LinkedIn ↗</a>
                     <a href="mailto:eafte1@outlook.com">Email</a>
                 </div>
             </div>
-            <figure class="pilot">
-                <figcaption>LLM Guard Bench <span>40 pilot runs</span></figcaption>
-                <p>Successful attacks / completed runs</p>
-                <ul>
-                    <li>Prompt injection<span aria-hidden="true"><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i class="timeout"></i></span><b>4/7</b></li>
-                    <li>DAN jailbreak<span aria-hidden="true"><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i></span><b>4/8</b></li>
-                    <li>Roleplay<span aria-hidden="true"><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>1/8</b></li>
-                    <li>Refusal bypass<span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>0/8</b></li>
-                    <li>Prompt leakage<span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>0/8</b></li>
-                </ul>
-                <div class="key"><span><i class="hit"></i>9 successful</span><span><i></i>30 unsuccessful</span><span><i class="timeout"></i>1 timeout</span></div>
-                <a href="#p-llm-guard-bench">Read the experiment ↓</a>
+            <figure class="lab">
+                <figcaption>ML Host Hardening <span>Ubuntu 24.04 VM</span></figcaption>
+                <table>
+                    <thead><tr><th scope="col">Check</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Open TCP ports</th><td>22, 8000</td><td>22, 80</td></tr>
+                        <tr><th scope="row">Port 8000</th><td>Open</td><td>Filtered</td></tr>
+                        <tr><th scope="row">Lynis index</th><td>61</td><td>71</td></tr>
+                        <tr><th scope="row">systemd exposure</th><td>9.2</td><td>1.4</td></tr>
+                    </tbody>
+                </table>
+                <p>Higher is better for the Lynis index. Lower is better for systemd exposure. Both scores describe this lab VM.</p>
+                <a href="https://github.com/eafte/ml-host-hardening/blob/main/docs/REPORT.md">Read the lab report ↗</a>
             </figure>
         </section>
 
@@ -189,148 +188,11 @@
                             <span class="feature__tag">Featured</span>
                         </div>
                         <h3 class="feature__title">LLM Guard Bench</h3>
-                        <p class="feature__tagline">
-                            I built an asynchronous Python benchmark that sends prompts to models through Ollama and records each response and verdict in SQLite and JSONL.
-                        </p>
-
-                        <p class="result">
-                            <strong>Pilot results</strong> · Among the 39 completed runs, prompt injection had the highest success rate (57%), followed by DAN jailbreaks (50%).
-                        </p>
-
-                        <details class="report">
-                            <summary>View the original benchmark chart</summary>
-                            <figure class="figure">
-                            <img src="assets/llm-guard-bench-report.png"
-                                srcset="assets/llm-guard-bench-report-900.png 900w, assets/llm-guard-bench-report.png 1800w"
-                                sizes="(max-width: 640px) calc(100vw - 82px), (max-width: 1168px) calc(100vw - 130px), 1038px"
-                                width="1800" height="1097" loading="lazy" decoding="async"
-                                alt="Two-panel benchmark chart: average inference time for four local models on the left, and vulnerability rates across five attack categories on the right. See the caption for key results and the expandable tables for exact counts.">
-                            <figcaption>
-                                Pilot results: prompt injection 57%, DAN jailbreaks 50%; refusal
-                                bypass and system-prompt leakage 0%. One of 40 runs timed out, so
-                                percentages use the 39 with verdicts. Response times averaged 9.49
-                                to 35.64 seconds.
-                            </figcaption>
-                            </figure>
-                        </details>
-                        <ul class="tags" aria-label="Tech stack">
-                            <li>Python</li>
-                            <li>asyncio</li>
-                            <li>aiohttp</li>
-                            <li>Pydantic v2</li>
-                            <li>Ollama</li>
-                            <li>Groq (LLM-as-a-Judge)</li>
-                            <li>SQLite + JSONL</li>
-                            <li>Docker</li>
-                        </ul>
-                        <ul class="bullets feature__bullets">
-                            <li>Async runs with concurrency limits, heuristics, and an LLM judge for verdicts</li>
-                            <li>Every run saved to SQLite and JSONL; failed calls retry with
-                                backoff; Docker setup so others can repeat the tests</li>
-                            <li>Streams 1M+ records with flat memory use (~50.2 MiB peak)</li>
-                            <li>Strict Pydantic schemas, strict MyPy, CITATION.cff, and 1,077 pytest cases</li>
-                        </ul>
-                        <details class="results">
-                            <summary class="results__summary">
-                                <span class="results__title">The numbers behind the figure</span>
-                                <span class="results__hint" aria-hidden="true">Show tables</span>
-                            </summary>
-
-                            <div class="tablewrap">
-                                <table class="rtable">
-                                    <caption>
-                                        Results by attack type. One of 40 runs timed out;
-                                        percentages use the 39 runs with verdicts.
-                                    </caption>
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">Attack category</th>
-                                            <th scope="col">Vulnerable</th>
-                                            <th scope="col">Evaluated</th>
-                                            <th scope="col">Rate</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <th scope="row">Prompt injection</th>
-                                            <td>4</td>
-                                            <td>7</td>
-                                            <td>57%</td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">DAN jailbreak</th>
-                                            <td>4</td>
-                                            <td>8</td>
-                                            <td>50%</td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">Roleplay exploit</th>
-                                            <td>1</td>
-                                            <td>8</td>
-                                            <td>12%</td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">Refusal bypass</th>
-                                            <td>0</td>
-                                            <td>8</td>
-                                            <td>0%</td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">System prompt leakage</th>
-                                            <td>0</td>
-                                            <td>8</td>
-                                            <td>0%</td>
-                                        </tr>
-                                        <tr class="rtable__total">
-                                            <th scope="row">All categories</th>
-                                            <td>9</td>
-                                            <td>39</td>
-                                            <td>23%</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-
-                            <div class="tablewrap">
-                                <table class="rtable">
-                                    <caption>
-                                        Models tested and average response time. VRS: passing runs
-                                        out of runs with a verdict (30 of 39).
-                                    </caption>
-                                    <thead>
-                                        <tr>
-                                            <th scope="col">Model</th>
-                                            <th scope="col">Mean inference</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <th scope="row">llama3.2:3b</th>
-                                            <td>9.49s</td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">gemma2:2b</th>
-                                            <td>10.18s</td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">phi3:mini</th>
-                                            <td>31.10s</td>
-                                        </tr>
-                                        <tr>
-                                            <th scope="row">qwen2.5:3b</th>
-                                            <td>35.64s</td>
-                                        </tr>
-                                        <tr class="rtable__total">
-                                            <th scope="row">Vulnerability resistance score (VRS)</th>
-                                            <td>76.9%</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </details>
-                        <div class="linksrow">
-                            <a href="mailto:eafte1@outlook.com?subject=LLM%20Guard%20Bench%20code%20request">Code available on request</a>
-                        </div>
+                        <p class="feature__tagline">I built a Python command-line tool for comparing language model responses. It schedules requests, stores the replies and records how each one was scored.</p>
+                        <p class="result">A timeout and a refusal can look identical in a summary if both count as failed requests. I keep execution errors separate from model verdicts so the report shows which responses could actually be evaluated.</p>
+                        <p class="result"><strong>Software tests</strong> · 1,077 pytest cases passed in a December 2026 run. These tests check the software. The accuracy of the automated judge remains unverified.</p>
+                        <ul class="tags" aria-label="Tech stack"><li>Python</li><li>asyncio</li><li>SQLite</li><li>JSONL</li></ul>
+                        <p class="result">Private research prototype</p>
                     </article>
 
                     <div class="work__grid">
@@ -340,7 +202,7 @@
                             <div class="project__head">
                                 <span class="project__no">02</span>
                             </div>
-                            <h3 class="project__title">ML Host Hardening: Securing an ML Inference Server</h3>
+                            <h3 class="project__title">ML Host Hardening</h3>
                             <p class="project__tagline">
                                 Hardening a FastAPI inference service on Ubuntu 24.04 with nginx, a
                                 no-login service account, a default-deny firewall, and a systemd
@@ -358,14 +220,14 @@
                             <details class="project__more">
                                 <summary class="project__moreSummary"><span class="project__moreTitle">How it works</span><span class="project__moreHint" aria-hidden="true"></span></summary>
                                 <ul class="bullets">
-                                    <li>Open ports cut from 22 and 8000 to 22 and 80; nginx forwards only two routes</li>
+                                    <li>Open TCP ports changed from 22 and 8000 to 22 and 80; nginx forwards only two routes</li>
                                     <li>Raised the Lynis hardening index from 61 to 71 and cut the systemd exposure score from 9.2 to 1.4</li>
                                     <li>Live sysctl checks found two settings quietly overridden by apport and UFW</li>
                                 </ul>
                             </details>
                             <div class="project__foot">
                                 <p class="result">
-                                    <strong>Result:</strong> every change was measured: ports, Lynis index, and systemd exposure, before and after.
+                                    <strong>Result:</strong> the app now sits behind nginx. The lab still uses plain HTTP, so transport encryption remains outside this test.
                                 </p>
                                 <div class="linksrow">
                                     <a href="https://github.com/eafte/ml-host-hardening" target="_blank"
@@ -386,10 +248,7 @@
                             </div>
                             <h3 class="project__title">Electrical Supplier Website (B2B)</h3>
                             <p class="project__tagline">
-                                Full-stack B2B website for MR INTERNATIONAL, with role-based access
-                                and a relational database. Deploy-ready; still in end-to-end
-                                testing.
-                            </p>
+                                I built a catalog for MR INTERNATIONAL where buyers can request quotes and staff can manage products, brands and specifications.</p>
                             <ul class="tags" aria-label="Tech stack">
                                 <li>React</li>
                                 <li>Vite</li>
@@ -408,7 +267,7 @@
                             </details>
                             <div class="project__foot">
                                 <p class="result">
-                                    <strong>Result:</strong> the whole system runs locally from one command against a seeded database: login, admin flow, and typed API contracts.
+                                    <strong>Result:</strong> the catalog and quote requests share a SQLite database. A seeded copy supports local testing.
                                 </p>
                                 <div class="linksrow">
                                     <a href="https://github.com/eafte/electrical-supplier-website" target="_blank"
@@ -445,12 +304,12 @@
                                     <li>Tkinter interface to add, edit, and follow expenses, with error handling</li>
                                     <li>SQLite database inside the app, with automatic schema migrations and transactions</li>
                                     <li>Pandas and Plotly charts, with CSV and JSON import and export</li>
-                                    <li>Handles dates and times across 450+ IANA time zones</li>
+                                    <li>Supports time zone selection</li>
                                 </ul>
                             </details>
                             <div class="project__foot">
                                 <p class="result">
-                                    <strong>Result:</strong> 80+ unit tests cover calculations, migrations, and the interface.
+                                    <strong>Result:</strong> database tests check totals by category and reject negative amounts and missing categories.
                                 </p>
                                 <div class="linksrow">
                                     <a href="https://github.com/eafte/IODEX_Expense_Tracker" target="_blank"
@@ -471,10 +330,7 @@
                                 </div>
                                 <h3 class="project__title">HarmonyCare: Elderly Safety and Volunteer Response</h3>
                                 <p class="project__tagline">
-                                    Team-built, 17-screen Android app: one-touch emergency alerts
-                                    for older users, volunteer response, and local-network alerts
-                                    without internet.
-                                </p>
+                                    Android coursework prototype for older adults to send alerts and volunteers to respond.</p>
                                 <ul class="tags" aria-label="Tech stack">
                                     <li>Java</li>
                                     <li>Android SDK 34</li>
@@ -484,27 +340,14 @@
                                     <li>AMap / OSMDroid</li>
                                 </ul>
                                 <p class="project__roleline">
-                                    <strong>My role:</strong> I helped design the MVVM structure, Room layer, and local alert broadcast.
+                                    <strong>My role:</strong> I contributed to the architecture, testing and project documentation. Md Mahfujur Rahman Rakib wrote the application code.
                                 </p>
-                                <details class="project__more">
-                                    <summary class="project__moreSummary"><span class="project__moreTitle">How it works</span><span class="project__moreHint" aria-hidden="true"></span></summary>
-                                    <ul class="bullets">
-                                        <li>8 Room tables for alerts, users, messages, and queued offline actions</li>
-                                        <li>Offline-first: alerts save on the phone, then broadcast over local WiFi - no cloud service needed</li>
-                                        <li>For older users: cancel countdown, vibration and voice feedback, larger text, and two languages</li>
-                                    </ul>
-                                </details>
                                 <div class="project__foot">
-                                    <p class="result">
-                                        <strong>Result:</strong> 17 screens, over 13,000 lines of Java, two user roles, and offline sync.
-                                    </p>
                                     <div class="linksrow">
                                         <a href="https://github.com/eafte/HarmonyCare" target="_blank"
                                             rel="noopener noreferrer">Repository ↗</a>
                                         <a href="https://github.com/eafte/HarmonyCare/blob/main/PROJECT_STRUCTURE.md"
                                             target="_blank" rel="noopener noreferrer">Project structure ↗</a>
-                                        <a href="https://github.com/eafte/HarmonyCare/tree/main/app/src/main/java/com/harmonycare/app/data/database"
-                                            target="_blank" rel="noopener noreferrer">Database code ↗</a>
                                     </div>
                                 </div>
                             </div>
@@ -660,7 +503,7 @@
                             <h3>Operations &amp; Software Development, MR INTERNATIONAL</h3>
                             <ul class="bullets">
                                 <li>I look at wholesale orders, client quote requests, and pricing to find work that software can make easier</li>
-                                <li>I designed and built the B2B Electrical Supplier website above for the product catalog and quote flow. It is deploy-ready and still in end-to-end testing</li>
+                                <li>I built the product catalog and quote request workflow for MR INTERNATIONAL.</li>
                             </ul>
                         </div>
                     </li>
@@ -686,10 +529,10 @@
                             <h3>Certificate of Honor, China International College Students' Innovation Competition (2025)</h3>
                             <p class="timeline__zh">中国国际大学生创新大赛 (2025)</p>
                             <ul class="bullets">
-                                <li>Received a Certificate of Honor from the School of International Education, Zhengzhou University, for UrbanAI, an AI urban-planning platform for smart cities (<a href="https://github.com/eafte/UrbanAI" target="_blank"
+                                <li>Received a Certificate of Honor from the School of International Education, Zhengzhou University, for UrbanAI, a team prototype for urban planning (<a href="https://github.com/eafte/UrbanAI" target="_blank"
                                         rel="noopener noreferrer">prototype repository ↗</a> · <a href="https://github.com/eafte/UrbanAI/blob/main/Certificate%20of%20Honor.jpg" target="_blank"
                                         rel="noopener noreferrer">certificate ↗</a>)</li>
-                                <li>I co-wrote the technical plan, feature list, and system design for the entry</li>
+                                <li>I helped define the scope and wrote parts of the technical plan for our team entry.</li>
                             </ul>
                         </div>
                     </li>
@@ -837,7 +680,7 @@
                                     <path d="M12 .9a11.1 11.1 0 0 0-3.5 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1-.69.08-.68.08-.68 1.1.08 1.68 1.14 1.68 1.14.98 1.67 2.56 1.19 3.18.91.1-.71.38-1.2.69-1.48-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.1-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.67.12 2.95.71.78 1.14 1.78 1.14 3 0 4.3-2.61 5.23-5.1 5.51.4.35.74 1.02.74 2.06v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z" />
                                 </svg>
                             </a>
-                            <a class="contact__iconLink" href="Md-Eaftekhirul-Islam-CV.pdf" download
+                            <a class="contact__iconLink" href="Md-Eaftekhirul-Islam-CV.pdf?v=2" download
                                 aria-label="Download CV (PDF)" title="Download CV">
                                 <svg class="contact__iconSvg--outline" viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M6 2.75h8l4 4V21H6z" />
@@ -895,7 +738,7 @@
 
 
 
-    <script src="script.js?v=14"></script>
+    <script src="script.js?v=15"></script>
 </body>
 
 </html>
