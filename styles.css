@@ -2387,150 +2387,6 @@ main[tabindex="-1"]:focus-visible {
   50% { transform: scale(1.14); opacity: 0.92; }
 }
 
-/* ================= Intro loader ================= */
-/* A one-per-session brand ident (~1.2s), not a load gate: this page is
-   light enough that a progress spinner would fake a wait. The network
-   motif and hairline rule echo the hero artwork, then the curtain lifts.
-   The exit is pure CSS so the page can never get stuck behind it - no JS,
-   a JS error, or a slow script all still reveal the content on time.
-   Repeat views in a session skip it via .loader-skip (set pre-paint). */
-.loader {
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  display: grid;
-  place-items: center;
-  background: var(--bg);
-  animation: loaderLift 1150ms var(--ease) 50ms forwards;
-}
-
-/* Accent edge that trails the curtain as it lifts. */
-.loader::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--accent);
-}
-
-.loader-skip .loader {
-  display: none;
-}
-
-/* Click-to-skip (wired in script.js): hand control from the keyframes
-   to a transition so the curtain leaves from wherever it is. */
-.loader.is-done {
-  animation: none;
-  transform: translateY(-101%);
-  transition: transform 550ms var(--ease);
-}
-
-.loader__inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  padding: 24px;
-  text-align: center;
-  animation: loaderIn 500ms var(--ease) both, loaderOut 300ms ease 620ms forwards;
-}
-
-.loader__art {
-  width: 132px;
-  height: auto;
-  color: var(--faint);
-}
-
-.loader__edge {
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: draw 700ms var(--ease) 100ms forwards;
-}
-
-.loader__node {
-  fill: var(--accent);
-  opacity: 0;
-  transform: scale(0.85);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: nodeIn 400ms var(--ease) forwards;
-}
-
-.loader__node:nth-of-type(1) { animation-delay: 150ms; }
-.loader__node:nth-of-type(2) { animation-delay: 230ms; }
-.loader__node:nth-of-type(3) { animation-delay: 310ms; }
-.loader__node:nth-of-type(4) { animation-delay: 390ms; }
-.loader__node:nth-of-type(5) { animation-delay: 470ms; }
-
-.loader__seed {
-  animation: nodeIn 400ms var(--ease) 310ms forwards,
-    seedPulse 1600ms ease-in-out 800ms infinite;
-}
-
-.loader__name {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: clamp(1.55rem, 4.5vw, 2.1rem);
-  line-height: 1.15;
-  color: var(--ink);
-}
-
-.loader__dot {
-  color: var(--accent);
-}
-
-.loader__rule {
-  width: 180px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--line);
-  overflow: hidden;
-}
-
-.loader__fill {
-  display: block;
-  height: 100%;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: loaderFill 620ms var(--ease) 150ms forwards;
-}
-
-.loader__note {
-  margin: 0;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--faint);
-}
-
-@keyframes loaderLift {
-  0%, 58% { transform: translateY(0); }
-  100% { transform: translateY(-101%); visibility: hidden; }
-}
-
-@keyframes loaderIn {
-  from { opacity: 0; transform: translateY(10px); }
-}
-
-@keyframes loaderOut {
-  to { opacity: 0; transform: translateY(-8px); }
-}
-
-@keyframes loaderFill {
-  to { transform: scaleX(1); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .loader { display: none !important; }
-}
-
 /* ================= Reduced motion ================= */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -3090,7 +2946,7 @@ html:not(.js) .hero__photo {
     color-scheme: light;
   }
 
-  .header, .hero__art, .floatingContact, .toTop, .loader, .contact__copy, .footer__top { display: none !important; }
+  .header, .hero__art, .floatingContact, .toTop, .contact__copy, .footer__top { display: none !important; }
   /* Drop the grain and the hero wash so a printed page stays clean. */
   body { background: #fff !important; color: #20382a !important; }
   .hero { background-image: none !important; }
@@ -3119,11 +2975,25 @@ html:not(.js) .hero__photo {
   [data-theme="dark"] {
     --shadow: 0 8px 28px -22px rgb(0 0 0 / 0.65);
   }
-  .profile, .feature, .project, .edu__card, .contact__panel, .certs {
+  .feature, .project, .edu__card, .contact__panel, .certs {
     border: 1px solid var(--line);
     border-radius: var(--radius);
     box-shadow: var(--shadow);
   }
+  .profile {
+    background: var(--panel);
+    border: 0;
+    box-shadow: none;
+  }
+  .profile__row { border-bottom: 0; padding-block: 10px; }
+  .profile__status { color: var(--ink); }
+  .hero__copy .lede a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .hero__copy, .hero__aside { min-width: 0; }
+  .hero__title { text-wrap: balance; }
   .metrics { background: transparent; box-shadow: none; }
   .hero__portrait { box-shadow: none; border: 1px solid var(--line-strong); }
   .hero__headingText .hero__sub { max-width: 32ch; line-height: 1.35; }
@@ -3142,8 +3012,12 @@ html:not(.js) .hero__photo {
 }
 @media screen and (max-width: 480px) {
   .hero__headingText .hero__sub { font-size: 1.05rem; }
-  .hero__title { overflow-wrap: anywhere; }
+  .hero__title { font-size: clamp(1.6rem, 7.6vw, 2.25rem); overflow-wrap: anywhere; }
   .metric__num { font-size: clamp(1.65rem, 7vw, 2rem); }
+}
+@media screen and (max-width: 359px) {
+  .hero__heading { flex-direction: column; }
+  .hero__title { font-size: 1.9rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
