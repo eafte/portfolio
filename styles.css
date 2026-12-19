@@ -1,21 +1,23 @@
 :root {
   color-scheme: light;
-  --bg: #faf8f4;
-  --bg-2: #f1ede7;
+  --bg: #f5f5ec;
+  --bg-2: #ededdf;
   --panel: #ffffff;
-  --ink: #252123;
-  --ink-soft: #433e3d;
-  --muted: #5f5653;
-  --faint: #685e5a;
-  --line: #e1dbd3;
-  --line-strong: #c8beb5;
-  --accent: #893745;
-  --accent-deep: #672634;
+  --ink: #20382a;
+  --ink-soft: #44554b;
+  --muted: #52645a;
+  --faint: #5a6b5f;
+  --line: #d5d8c6;
+  --line-strong: #c6cbb8;
+  --accent: #2e6b4e;
+  --accent-deep: #23553d;
   --accent-ink: #ffffff;
 
-
   /* Editorial reading width, shared by every section. */
-  --max: 1120px;
+  --max: 65rem;
+  --page-edge: clamp(1.25rem, 5vw, 4rem);
+  --section-space: clamp(3rem, 7vw, 5.5rem);
+  --row-space: clamp(1.75rem, 4vw, 3rem);
   --green: var(--accent);
   --green-ink: var(--accent);
   --shadow: none;
@@ -63,18 +65,18 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #1c191b;
-  --bg-2: #272326;
-  --panel: #272326;
-  --ink: #f7f0e8;
-  --ink-soft: #e0d7d2;
-  --muted: #c3b8b3;
-  --faint: #b7aca7;
-  --line: #463d40;
-  --line-strong: #685961;
-  --accent: #f3a9ae;
-  --accent-deep: #ffd4d3;
-  --accent-ink: #21191b;
+  --bg: #0b1210;
+  --bg-2: #101a16;
+  --panel: #14201b;
+  --ink: #edf5f0;
+  --ink-soft: #c2d3c9;
+  --muted: #9db0a5;
+  --faint: #8a9c91;
+  --line: #22322b;
+  --line-strong: #33463d;
+  --accent: #5bf2ae;
+  --accent-deep: #86f7c6;
+  --accent-ink: #06110c;
 
 }
 
@@ -106,9 +108,7 @@ body {
   background-image: var(--grain);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  /* clip, not hidden: overflow-x:hidden on body can break position:sticky
-     (the header) in WebKit. clip contains the decorative art the same way. */
-  overflow-x: clip;
+  overflow-wrap: break-word;
   transition: background-color 240ms var(--ease), color 240ms var(--ease);
 }
 
@@ -169,7 +169,7 @@ main[tabindex="-1"]:focus-visible {
 }
 
 .container {
-  width: min(var(--max), calc(100% - clamp(48px, 8vw, 120px)));
+  width: min(var(--max), calc(100% - 2 * var(--page-edge)));
   margin: 0 auto;
 }
 
@@ -178,7 +178,7 @@ main[tabindex="-1"]:focus-visible {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  background: var(--bg);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
@@ -798,7 +798,6 @@ main[tabindex="-1"]:focus-visible {
   gap: var(--gap-card);
 }
 
-
 .project {
   background: var(--panel);
   border: 1px solid var(--line);
@@ -829,33 +828,14 @@ main[tabindex="-1"]:focus-visible {
   padding-top: var(--pad-card);
 }
 
-/* Result + links pinned to the bottom so card rows align. */
-.project__foot {
-  margin-top: auto;
-  /* The largest step inside a card: it marks the summary band as pinned
-     to the bottom rather than flowing with the body. */
-  padding-top: 32px;
-}
+.project__foot { padding-top: .5rem; }
+.project__foot .linksrow { margin: 0; gap: 0 1.2rem; }
+.linksrow a { min-height: 44px; border: none; }
+.linksrow a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-.project__foot .result {
-  margin-top: 0;
-  padding: 16px var(--s4);
-}
-
-.project__foot .linksrow {
-  margin-top: 0;
-  padding-top: var(--s4);
-}
-
-/* Secondary projects keep their workings one tap away: the first scan of
-   a card is title, one-line summary, stack, result and proof links, and
-   the bullet detail opens only for readers who want it. The featured
-   card stays fully open - that contrast is the hierarchy. Same summary
-   pattern as .results, with the Show/Hide hint generated in CSS so it
-   can never disagree with the open state. */
 .project__more {
-  margin-top: var(--s5);
-  border-top: 1px solid var(--line);
+  margin-top: .6rem;
+  border-top: none;
 }
 
 .project__moreSummary {
@@ -949,8 +929,6 @@ main[tabindex="-1"]:focus-visible {
   margin-top: var(--gap-block);
   line-height: 1.6;
 }
-
-
 
 /* ================= Skills: stack index ================= */
 /* Deliberately not a card grid. A table of areas, technologies and the
@@ -1487,7 +1465,7 @@ main[tabindex="-1"]:focus-visible {
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: min(var(--max), calc(100% - clamp(48px, 8vw, 120px)));
+  width: min(var(--max), calc(100% - 2 * var(--page-edge)));
   height: 2px;
   background: var(--line-strong);
 }
@@ -1726,10 +1704,8 @@ html:not(.js) .hero__photo {
 @media (max-width: 1100px) {
   /* Keep the decorative schematic from bleeding past the viewport edge. */
 
-
   /* In the narrow two-column hero (981-1100px) this 1px rule pushed the
      fourth action onto a second row. Keep all four on one line. */
-
 
   .navToggle {
     display: inline-flex;
@@ -1837,16 +1813,6 @@ html:not(.js) .hero__photo {
     --hero-pad-bottom: 48px;
   }
 
-
-
-
-
-
-
-
-
-
-
   .work__grid,
   .papers,
   .edu,
@@ -1867,13 +1833,6 @@ html:not(.js) .hero__photo {
   /* Below the two-column breakpoint every other card is full width. Wide
      cards stack here too, instead of keeping a cramped desktop media/content
      split that no other card on the page uses. */
-
-
-
-
-
-
-
 
   .edu {
     grid-template-areas:
@@ -1911,9 +1870,6 @@ html:not(.js) .hero__photo {
 }
 
 @media (max-width: 640px) {
-  .container {
-    width: calc(100% - 40px);
-  }
 
   /* Align the dropdown exactly with the page gutters so text behind
      the panel can't peek out as slivers at the panel's edges. */
@@ -1938,11 +1894,6 @@ html:not(.js) .hero__photo {
      smaller on both sides, so the title never has to squeeze or stack
      away from the portrait it belongs to. */
 
-
-
-
-
-
   .sec__title {
     line-height: 1.18;
   }
@@ -1951,8 +1902,6 @@ html:not(.js) .hero__photo {
   .project__title {
     line-height: 1.3;
   }
-
-
 
   .profile__row,
   .edu__row {
@@ -1980,7 +1929,6 @@ html:not(.js) .hero__photo {
     padding-bottom: var(--s6);
   }
 
-
   .project__content {
     padding-left: var(--s5);
     padding-right: var(--s5);
@@ -1992,7 +1940,6 @@ html:not(.js) .hero__photo {
 
   /* The wide card's own wrapper must use the same phone gutter as the
      direct children of every other project card. */
-
 
   .edu__card,
   .paper,
@@ -2007,20 +1954,6 @@ html:not(.js) .hero__photo {
   .contact {
     gap: var(--s5);
   }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
   .timeline__item {
     grid-template-columns: 1fr;
@@ -2088,11 +2021,6 @@ html:not(.js) .hero__photo {
 
   /* Two deliberate rows instead of a ragged three-row wrap at 320px. */
 
-
-
-
-
-
   /* The email address used to ellipsis at 320px. Keep the copy control as
      a 44px icon button and give the address the rest of the row. */
   .contact__action .btn--primary {
@@ -2147,19 +2075,6 @@ html:not(.js) .hero__photo {
     --hero-pad-top: 32px;
     --hero-pad-bottom: 32px;
     color-scheme: light;
-  --bg: #faf8f4;
-  --bg-2: #f1ede7;
-  --panel: #ffffff;
-  --ink: #252123;
-  --ink-soft: #433e3d;
-  --muted: #5f5653;
-  --faint: #685e5a;
-  --line: #e1dbd3;
-  --line-strong: #c8beb5;
-  --accent: #893745;
-  --accent-deep: #672634;
-  --accent-ink: #ffffff;
-
   }
 
   .header, .hero__art, .floatingContact, .toTop, .contact__copy, .footer__top { display: none !important; }
@@ -2182,18 +2097,17 @@ html:not(.js) .hero__photo {
   .hero, .project, .paper, .metric, .edu__card { break-inside: avoid; }
 }
 
-
 /* Introduction and featured project */
-.intro { padding-block: clamp(44px, 6.5vw, 88px); }
+.intro { padding-block: var(--section-space); }
 .intro h1 {
-  margin: 0 0 24px;
-  font: 600 clamp(2.15rem, 6.6vw, 5.5rem)/1.07 var(--serif);
+  margin: 0 0 1rem;
+  font: 600 clamp(1.9rem, 6.6vw, 4.25rem)/1.07 var(--serif);
   letter-spacing: -.048em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
-.intro p { color: var(--ink-soft); margin: 0 0 18px; line-height: 1.7; max-width: 69ch; text-wrap: pretty; }
-.intro p:first-of-type { font: 400 clamp(1.28rem, 2.1vw, 1.72rem)/1.36 var(--serif); color: var(--ink); max-width: 56ch; }
+.intro p { color: var(--ink-soft); margin: 0 0 18px; line-height: 1.7; max-width: 60ch; text-wrap: pretty; }
+.intro p:first-of-type { font: 400 clamp(1.08rem, 1.7vw, 1.28rem)/1.5 var(--sans); color: var(--ink); max-width: 56ch; }
 .intro a { color: var(--accent); text-decoration: underline; text-underline-offset: .24em; text-decoration-thickness: 1px; }
 .intro a:hover { color: var(--accent-deep); text-decoration-thickness: 2px; }
 .introLinks { display: flex; flex-wrap: wrap; column-gap: 24px; margin-top: 16px; }
@@ -2207,9 +2121,9 @@ html:not(.js) .hero__photo {
 }
 @media screen {
   .theme, .header.is-scrolled { border: 0; box-shadow: none; background-color: var(--bg); }
-  .section { padding: 0 0 clamp(48px,7vw,92px); scroll-margin-top: 16px; }
-  .sec { border-top: 1px solid var(--line-strong); max-width: none; padding-top: 24px; margin-bottom: 26px; }
-  .sec__title { margin: 0; letter-spacing: -.035em; font-size: clamp(1.85rem,3vw,2.5rem); }
+  .section { padding: 0 0 var(--section-space); scroll-margin-top: 16px; }
+  .sec { border-top: 1px solid var(--line-strong); max-width: none; padding-top: var(--row-space); margin-bottom: var(--row-space); }
+  .sec__title { margin: 0; letter-spacing: -.035em; font-size: clamp(1.65rem,3vw,2.15rem); }
   .feature, .project, .edu__card, .certs, .contact__panel, .paper {
     background: transparent; border: none; border-radius: 0; box-shadow: none; padding-inline: 0;
   }
@@ -2217,15 +2131,42 @@ html:not(.js) .hero__photo {
   .feature { max-width: none; }
   .feature__tag { display: none; }
   .feature__head, .project .project__head { padding: 0; margin: 0 0 8px; }
-  .work__grid { gap: 40px 6%; }
+  .work__grid, .papers { gap: var(--row-space) 6%; align-items: start; }
   .work__grid .project { border-top: 1px solid var(--line); padding-top: 24px; }
-  .work { gap: 40px; }
+  .work { gap: var(--row-space); }
   .result, .project__foot .result { background: transparent; border: none; padding: 0; }
   .tags li { padding: 0; background: transparent; border: none; color: var(--muted); }
   .tags li:not(:last-child)::after { content: " /"; color: var(--faint); margin-left: 5px; }
-  .paper + .paper { border-top: 1px solid var(--line); }
+  .paper { padding-block: 0; }
+  .paper:nth-child(n+3) { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  .project, .feature { overflow: visible; }
+  .project__more .tags, .project__more .bullets { margin-top: 1rem; }
+  .project__more .result { margin: 1rem 0; }
+  .project__moreTitle { font: 500 .93rem/1.5 var(--sans); color: var(--ink-soft); }
+  .case p { max-width: 63ch; }
+  .feature .feature__title { margin: 0; }
+  .feature .tags { margin-top: 1rem; }
+  .stack__uses { max-width: 18rem; }
+  .sec__lede { max-width: 62ch; }
+
 }
 @media (max-width: 799px) {
   .case { margin-top: 22px; }
-  .introLinks { column-gap: 16px; }
+  .introLinks { column-gap: 1.25rem; }
+}
+
+@media screen and (max-width: 980px) {
+  .paper + .paper { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+  .container { max-width: 44rem; }
+  .header__inner { max-width: var(--max); }
+  .stack__row { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .stack__uses { max-width: 100%; justify-self: start; }
+}
+@media screen and (max-width: 480px) {
+  .introLinks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+  .introLinks a { width: fit-content; max-width: 100%; }
+  .intro h1 { letter-spacing: -.035em; }
+  .header__inner { gap: .5rem; }
+  .brand__text strong { white-space: normal; }
+  .contact__action { flex-wrap: wrap; }
 }

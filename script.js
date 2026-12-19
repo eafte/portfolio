@@ -10,7 +10,7 @@
 
   // ---------- Theme ----------
   // The inline <head> script already resolved the theme before first paint.
-  // This block only takes over interaction, persistence and OS changes.
+  // This block only takes over interaction, and persistence.
   const toggle = document.getElementById("themeToggle");
   const themeColor = document.querySelector('meta[name="theme-color"]');
   const STORAGE_KEY = "ei_portfolio_theme";
@@ -26,16 +26,6 @@
     }
   })();
 
-  function getSavedTheme() {
-    if (!storage) return null;
-    try {
-      const value = storage.getItem(STORAGE_KEY);
-      return value === "light" || value === "dark" ? value : null;
-    } catch (e) {
-      return null;
-    }
-  }
-
   function saveTheme(theme) {
     if (!storage) return;
     try {
@@ -44,9 +34,6 @@
       /* ignore */
     }
   }
-
-  const systemDark =
-    window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
 
   function currentTheme() {
     return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -65,7 +52,7 @@
 
   function updateThemeColor(theme) {
     if (!themeColor) return;
-    themeColor.setAttribute("content", theme === "dark" ? "#1c191b" : "#faf8f4");
+    themeColor.setAttribute("content", theme === "dark" ? "#0b1210" : "#f5f5ec");
   }
 
   function applyTheme(theme) {
@@ -86,19 +73,6 @@
       saveTheme(next);
       applyTheme(next);
     });
-  }
-
-  // Follow the OS only while the visitor has not made an explicit choice.
-  if (systemDark) {
-    const onSystemChange = (event) => {
-      if (getSavedTheme()) return;
-      applyTheme(event.matches ? "dark" : "light");
-    };
-    if (systemDark.addEventListener) {
-      systemDark.addEventListener("change", onSystemChange);
-    } else if (systemDark.addListener) {
-      systemDark.addListener(onSystemChange);
-    }
   }
 
   // ---------- Mobile navigation ----------
