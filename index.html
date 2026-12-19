@@ -37,7 +37,7 @@
     <meta name="twitter:image:alt" content="Md Eaftekhirul Islam, Software Engineering at Zhengzhou University">
     <link rel="canonical" href="https://eafte.github.io/portfolio/">
 
-    <link rel="stylesheet" href="styles.css?v=80">
+    <link rel="stylesheet" href="styles.css?v=81">
     <link rel="preload" as="image" href="assets/photo.jpg" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,15 +95,7 @@
 
     <header class="header">
         <div class="container header__inner">
-            <a class="brand" href="#top">
-                <span class="brand__mark" aria-hidden="true">E<img class="brand__photo" src="assets/photo.jpg"
-                        alt="Md Eaftekhirul Islam" width="80" height="80" fetchpriority="high"
-                        onload="this.classList.add('is-loaded')" onerror="this.remove()"></span>
-                <span class="brand__text">
-                    <strong>Md Eaftekhirul Islam</strong>
-                    <em>Zhengzhou, China</em>
-                </span>
-            </a>
+            <a class="brand" href="#top" aria-label="Md Eaftekhirul Islam, back to top">eafte<span aria-hidden="true">.</span></a>
 
             <nav class="nav" id="nav" aria-label="Primary">
                 <a href="#work">Work</a>
@@ -115,7 +107,7 @@
             </nav>
 
             <div class="header__actions">
-                <button class="theme" id="themeToggle" type="button" aria-label="Switch to dark mode">
+                <button class="theme" id="themeToggle" type="button" aria-label="Switch to light mode">
                     <svg class="theme__icon theme__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
                         <circle cx="12" cy="12" r="4.2" />
                         <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4" />
@@ -123,7 +115,7 @@
                     <svg class="theme__icon theme__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a8.5 8.5 0 1 0 10.9 10.9Z" />
                     </svg>
-                    <span class="theme__label">Dark mode</span>
+                    <span class="theme__label">Light mode</span>
                 </button>
 
                 <button class="navToggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false"
@@ -140,9 +132,10 @@
         <!-- ============ HERO ============ -->
         <section class="intro container" id="top" aria-labelledby="name">
             <div>
+                <p class="location">Zhengzhou, China</p>
                 <h1 id="name">Md Eaftekhirul Islam</h1>
-                <p>I study software engineering at Zhengzhou University.</p>
-                <p>I’m interested in what makes AI systems reliable. I built <a href="#p-llm-guard-bench">LLM Guard Bench</a> to compare how language models answer the same prompt.</p>
+                <p class="degree">Software engineering student at Zhengzhou University</p>
+                <p>I built <a href="#p-llm-guard-bench">LLM Guard Bench</a> to compare how language models respond to the same prompt. I’m studying what makes those comparisons trustworthy.</p>
                 <div class="introLinks">
                     <a href="Md-Eaftekhirul-Islam-CV.pdf?v=2" download>Download CV ↓</a>
                     <a href="https://github.com/eafte">GitHub ↗</a>
@@ -150,6 +143,7 @@
                     <a href="mailto:eafte1@outlook.com">Email</a>
                 </div>
             </div>
+            <img class="portrait" src="assets/photo.jpg" width="512" height="512" alt="Md Eaftekhirul Islam" fetchpriority="high">
         </section>
 
         <!-- ============ WORK ============ -->
@@ -169,7 +163,7 @@
                         <div class="case">
                             <p>A refusal tells me how a model responded. A timeout tells me only that no answer arrived in time.</p>
                             <p>My Python tool keeps those outcomes separate and saves each reply with its score so I can check the original response behind a result.</p>
-                            <p>1,077 pytest cases passed in December 2026. The automated judge’s accuracy remains unverified.</p>
+                            <p>In December 2026, 1,077 pytest cases passed. They check the software. I still need to measure how often the automated judge gets a verdict right.</p>
                         </div>
                     </article>
 
@@ -399,7 +393,8 @@
                     <div class="stack__row">
                         <span class="stack__area">Languages</span>
                         <span class="stack__items">Python · TypeScript · Java · JavaScript · SQL ·
-                            C <a class="stack__use" href="#r-stm32-voltmeter">↗ STM32 voltmeter</a></span>
+                            C</span>
+                        <a class="stack__use" href="#r-stm32-voltmeter">↗ STM32 voltmeter</a>
                     </div>
 
                     <div class="stack__row">
@@ -532,7 +527,7 @@
                             </div>
                             <div class="edu__row">
                                 <dt>Scholarship</dt>
-                                <dd>Henan Provincial Government — 100% of my tuition (2023 - 2027), renewed each year for academic merit</dd>
+                                <dd>Henan Provincial Government · 100% of my tuition (2023 - 2027), renewed each year for academic merit</dd>
                             </div>
                             <div class="edu__row">
                                 <dt>Languages</dt>
@@ -562,7 +557,7 @@
                         </dl>
                     </article>
 
-                <section class="certs" aria-labelledby="certsTitle">
+                    <section class="certs" aria-labelledby="certsTitle">
                         <header class="certs__head">
                             <svg class="certs__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -574,7 +569,7 @@
 
                         <ul class="certs__list">
                             <li class="cert">
-                                <span class="cert__name">HSK Level 4 — Chinese Proficiency Test</span>
+                                <span class="cert__name">HSK Level 4 · Chinese Proficiency Test</span>
                                 <span class="cert__meta">CTI Beijing · May 2026</span>
                             </li>
                             <li class="cert">
@@ -598,14 +593,13 @@
             <div class="container">
                 <header class="sec">
                     <h2 class="sec__title">Get in touch</h2>
-                    <p class="sec__lede">I'm looking for a master's program, a research opportunity or a software engineering internship.</p>
                 </header>
 
                 <div class="contact">
                     <div class="contact__panel">
                         <h3>Email and profiles</h3>
                         <p class="contact__sub">
-                            Email is the fastest way to reach me. I reply within 24 hours.
+                            Email is the quickest way to reach me.
                         </p>
                         <div class="contact__action">
                             <a class="btn btn--primary" href="mailto:eafte1@outlook.com?subject=Hello%20Eafte%20from%20your%20portfolio">eafte1@outlook.com</a>
@@ -692,7 +686,7 @@
 
 
 
-    <script src="script.js?v=17"></script>
+    <script src="script.js?v=18"></script>
 </body>
 
 </html>
