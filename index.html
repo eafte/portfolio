@@ -20,19 +20,16 @@
         if (theme === "dark") root.setAttribute("data-theme", "dark");
         var tc = document.querySelector('meta[name="theme-color"]');
         if (tc) tc.setAttribute("content", theme === "dark" ? "#0b1210" : "#f5f5ec");
-        // The intro loader plays once per session - flag repeat views
-        // before first paint so it never flashes for returning visitors.
-        try { if (sessionStorage.getItem("ei_loader_seen")) root.classList.add("loader-skip"); } catch (e) { /* ignore */ }
       })();
     </script>
 
-    <title>Md Eaftekhirul Islam | Software Engineering, Applied AI &amp; Security</title>
+    <title>Md Eaftekhirul Islam | LLM Security &amp; Software Engineering</title>
     <meta name="description"
-        content="Software Engineering undergraduate at Zhengzhou University focused on applied AI, LLM security evaluation, and tested, reproducible software systems.">
+        content="Explore Md Eaftekhirul Islam's software projects at Zhengzhou University, including LLM Guard Bench, a Python tool for testing local language models.">
 
-    <meta property="og:title" content="Md Eaftekhirul Islam | Software Engineering, Applied AI &amp; Security">
+    <meta property="og:title" content="Md Eaftekhirul Islam | LLM Security &amp; Software Engineering">
     <meta property="og:description"
-        content="Software Engineering undergraduate at Zhengzhou University focused on applied AI, LLM security evaluation, and tested, reproducible software systems.">
+        content="Explore Md Eaftekhirul Islam's software projects at Zhengzhou University, including LLM Guard Bench, a Python tool for testing local language models.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://eafte.github.io/portfolio/">
     <meta property="og:image" content="https://eafte.github.io/portfolio/assets/og-card.png?v=2">
@@ -40,13 +37,13 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Md Eaftekhirul Islam - Software Engineering, Zhengzhou University">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Md Eaftekhirul Islam | Software Engineering, Applied AI &amp; Security">
+    <meta name="twitter:title" content="Md Eaftekhirul Islam | LLM Security &amp; Software Engineering">
     <meta name="twitter:description"
-        content="Software Engineering undergraduate at Zhengzhou University focused on applied AI, LLM security evaluation, and tested, reproducible software systems.">
+        content="Explore Md Eaftekhirul Islam's software projects at Zhengzhou University, including LLM Guard Bench, a Python tool for testing local language models.">
     <meta name="twitter:image" content="https://eafte.github.io/portfolio/assets/og-card.png?v=2">
     <link rel="canonical" href="https://eafte.github.io/portfolio/">
 
-    <link rel="stylesheet" href="styles.css?v=75">
+    <link rel="stylesheet" href="styles.css?v=76">
     <link rel="preload" as="image" href="assets/photo.jpg" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,47 +59,47 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Md Eaftekhirul Islam",
+        "@type": "ProfilePage",
         "url": "https://eafte.github.io/portfolio/",
-        "image": "https://eafte.github.io/portfolio/assets/photo.jpg",
-        "email": "eafte1@outlook.com",
-        "sameAs": [
-          "https://www.linkedin.com/in/eaftekhirul/",
-          "https://github.com/eafte"
-        ],
-        "affiliation": {
-          "@type": "CollegeOrUniversity",
-          "name": "Zhengzhou University"
+        "name": "Md Eaftekhirul Islam | LLM Security & Software Engineering",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Md Eaftekhirul Islam",
+          "url": "https://eafte.github.io/portfolio/",
+          "image": "https://eafte.github.io/portfolio/assets/photo.jpg",
+          "email": "eafte1@outlook.com",
+          "sameAs": [
+            "https://www.linkedin.com/in/eaftekhirul/",
+            "https://github.com/eafte"
+          ],
+          "affiliation": {
+            "@type": "CollegeOrUniversity",
+            "name": "Zhengzhou University"
+          },
+          "jobTitle": "Software Engineering Student",
+          "knowsAbout": [
+            "Software Engineering",
+            "Applied Artificial Intelligence",
+            "LLM Security Evaluation",
+            "Software Testing"
+          ],
+          "@id": "https://eafte.github.io/portfolio/#person"
         },
-        "jobTitle": "Software Engineering Student",
-        "knowsAbout": ["Software Engineering", "Applied Artificial Intelligence", "LLM Security Evaluation", "Software Testing"]
+        "mentions": {
+          "@type": "SoftwareSourceCode",
+          "name": "LLM Guard Bench",
+          "programmingLanguage": "Python",
+          "url": "https://eafte.github.io/portfolio/#p-llm-guard-bench",
+          "author": {
+            "@id": "https://eafte.github.io/portfolio/#person"
+          }
+        }
       }
     </script>
 </head>
 
 <body>
     <a class="skip" href="#content">Skip to content</a>
-
-    <!-- Intro loader: a one-per-session brand ident, not a load gate. It
-         lifts away on its own via CSS (works without JS); script.js only
-         removes the node afterwards. aria-hidden - the real h1 is below. -->
-    <div class="loader" id="loader" aria-hidden="true">
-        <div class="loader__inner">
-            <svg class="loader__art" viewBox="0 0 140 48" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                <path class="loader__edge" pathLength="100" d="M14 34 44 14 72 32 100 12 126 30" />
-                <path class="loader__edge" pathLength="100" d="M44 14 100 12" />
-                <circle class="loader__node" cx="14" cy="34" r="3" />
-                <circle class="loader__node" cx="44" cy="14" r="3" />
-                <circle class="loader__node loader__seed" cx="72" cy="32" r="4" />
-                <circle class="loader__node" cx="100" cy="12" r="3" />
-                <circle class="loader__node" cx="126" cy="30" r="3" />
-            </svg>
-            <p class="loader__name">Md Eaftekhirul Islam<span class="loader__dot">.</span></p>
-            <span class="loader__rule"><span class="loader__fill"></span></span>
-            <p class="loader__note">Built, tested, and documented</p>
-        </div>
-    </div>
 
     <header class="header">
         <div class="container header__inner">
@@ -178,7 +175,7 @@
 
                 <div class="hero__grid">
                     <div class="hero__copy">
-                        <p class="eyebrow">Software Engineering · Zhengzhou University</p>
+                        <p class="eyebrow">BSc student · Zhengzhou University</p>
                         <div class="hero__heading">
                             <div class="hero__portrait">
                                 <span aria-hidden="true">E</span><img class="hero__photo" src="assets/photo.jpg"
@@ -189,15 +186,14 @@
                             <div class="hero__headingText">
                                 <h1 class="hero__title">Md Eaftekhirul Islam<span class="dot" aria-hidden="true">.</span></h1>
                                 <p class="hero__sub">
-                                    Engineering with purpose.<br>Building with <em>evidence.</em>
+                                    Software engineering and <em>LLM security</em>
                                 </p>
                             </div>
                         </div>
                         <p class="lede">
-                            I'm a Software Engineering undergraduate at Zhengzhou University exploring applied AI,
-                            LLM security evaluation, and reliable software systems. My work spans local LLM
-                            benchmarks, full-stack applications, and desktop software, with an emphasis on
-                            testing, documentation, and reproducibility.
+                            I build tools to test how language models respond to adversarial prompts.
+                            My Python benchmark, <a href="#p-llm-guard-bench">LLM Guard Bench</a>,
+                            compares four models running locally through Ollama.
                         </p>
 
                         <div class="hero__cta">
@@ -235,15 +231,7 @@
                                     <dt>Languages</dt>
                                     <dd>Bengali, English, Hindi, Urdu, Chinese (HSK 4)</dd>
                                 </div>
-                                <div class="profile__row">
-                                    <dt>Focus</dt>
-                                    <dd>Software Engineering, Applied AI &amp; Security</dd>
-                                </div>
-                                <div class="profile__row">
-                                    <dt>GitHub</dt>
-                                    <dd><a href="https://github.com/eafte" target="_blank"
-                                            rel="noopener noreferrer">github.com/eafte ↗</a></dd>
-                                </div>
+
                             </dl>
                         </div>
                     </aside>
@@ -257,7 +245,7 @@
                                 <path d="m9 14 2 2 4-4" />
                             </svg>
                         </span>
-                        <span class="metric__num">1077</span>
+                        <span class="metric__num">1,077</span>
                         <span class="metric__label">Automated pytest cases</span>
                         <span class="metric__src">LLM Guard Bench</span>
                     </div>
@@ -303,10 +291,9 @@
             <div class="container">
                 <header class="sec">
                     <span class="sec__tag">Selected Work</span>
-                    <h2 class="sec__title">Built, tested, and documented</h2>
+                    <h2 class="sec__title">Software projects</h2>
                     <p class="sec__lede">
-                        Five selected projects, presented through their engineering goals, implementation,
-                        evaluation, and supporting code, tests, or reports where available.
+                        I work on model evaluation, server security, and applications for the web, desktop, and Android.
                     </p>
                 </header>
 
@@ -316,14 +303,13 @@
                             <span class="feature__no">01</span>
                             <span class="feature__tag">Featured</span>
                         </div>
-                        <h3 class="feature__title">LLM Guard Bench: Adversarial LLM Security Benchmark</h3>
+                        <h3 class="feature__title">LLM Guard Bench</h3>
                         <p class="feature__tagline">
-                            A tool that tests local LLMs against attacks: 40 pilot runs, 5 attack
-                            types, 4 Ollama models.
+                            I ran 40 evaluations across five attack types and four local models. One run timed out.
                         </p>
 
                         <p class="result">
-                            <strong>Finding:</strong> prompt injection and DAN jailbreaks worked most often; refusal bypass and system-prompt leakage never worked.
+                            <strong>Pilot results</strong> · Among the 39 completed runs, prompt injection had the highest success rate (57%), followed by DAN jailbreaks (50%).
                         </p>
 
                         <figure class="figure">
@@ -354,7 +340,7 @@
                             <li>Every run saved to SQLite and JSONL; failed calls retry with
                                 backoff; Docker setup so others can repeat the tests</li>
                             <li>Streams 1M+ records with flat memory use (~50.2 MiB peak)</li>
-                            <li>Strict Pydantic schemas, strict MyPy, CITATION.cff, and 1077 pytest cases</li>
+                            <li>Strict Pydantic schemas, strict MyPy, CITATION.cff, and 1,077 pytest cases</li>
                         </ul>
                         <details class="results">
                             <summary class="results__summary">
@@ -896,7 +882,7 @@
             <div class="container">
                 <header class="sec">
                     <span class="sec__tag">Skills</span>
-                    <h2 class="sec__title">Stack, and where I used it</h2>
+                    <h2 class="sec__title">Technical skills</h2>
                     <p class="sec__lede">
                         Grouped by area. The links show where I used each group of skills.
                     </p>
@@ -957,7 +943,7 @@
             <div class="container">
                 <header class="sec">
                     <span class="sec__tag">Experience</span>
-                    <h2 class="sec__title">Experience outside classes</h2>
+                    <h2 class="sec__title">Experience and leadership</h2>
                     <p class="sec__lede">
                         Things I have done outside my classes: business work, student projects, a
                         competition, and volunteering.
@@ -1220,7 +1206,7 @@
         <span>Contact</span>
     </a>
 
-    <script src="script.js?v=12"></script>
+    <script src="script.js?v=13"></script>
 </body>
 
 </html>
