@@ -1,26 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#faf8f4">
+    <meta name="theme-color" content="#0b1210">
 
     <script>
-      // Resolve the theme before first paint: a returning visitor keeps their
-      // choice, a first-time visitor gets their OS preference, and the page
-      // never flashes light before switching to dark.
-      (function () {
-        var root = document.documentElement;
-        var saved = null;
-        try { saved = localStorage.getItem("ei_portfolio_theme"); } catch (e) { /* sandboxed */ }
-        var theme = saved === "dark" || saved === "light"
-          ? saved
-          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        if (theme === "dark") root.setAttribute("data-theme", "dark");
-        var tc = document.querySelector('meta[name="theme-color"]');
-        if (tc) tc.setAttribute("content", theme === "dark" ? "#1c191b" : "#faf8f4");
-      })();
+      // Start dark unless the visitor has chosen light.
+      try {
+        if (localStorage.getItem("ei_portfolio_theme") === "light") {
+          document.documentElement.removeAttribute("data-theme");
+          document.querySelector('meta[name="theme-color"]').content = "#f5f5ec";
+        }
+      } catch (e) { /* Storage may be unavailable. */ }
     </script>
 
     <title>Md Eaftekhirul Islam | Software Engineering &amp; AI Evaluation</title>
@@ -32,7 +25,7 @@
         content="Md Eaftekhirul Islam studies software engineering at Zhengzhou University. His work covers AI evaluation, Python tooling and Linux security.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://eafte.github.io/portfolio/">
-    <meta property="og:image" content="https://eafte.github.io/portfolio/assets/og-card.png?v=4">
+    <meta property="og:image" content="https://eafte.github.io/portfolio/assets/og-card.png?v=5">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Md Eaftekhirul Islam - Software Engineering, Zhengzhou University">
@@ -40,11 +33,11 @@
     <meta name="twitter:title" content="Md Eaftekhirul Islam | Software Engineering &amp; AI Evaluation">
     <meta name="twitter:description"
         content="Md Eaftekhirul Islam studies software engineering at Zhengzhou University. His work covers AI evaluation, Python tooling and Linux security.">
-    <meta name="twitter:image" content="https://eafte.github.io/portfolio/assets/og-card.png?v=4">
+    <meta name="twitter:image" content="https://eafte.github.io/portfolio/assets/og-card.png?v=5">
     <meta name="twitter:image:alt" content="Md Eaftekhirul Islam, Software Engineering at Zhengzhou University">
     <link rel="canonical" href="https://eafte.github.io/portfolio/">
 
-    <link rel="stylesheet" href="styles.css?v=79">
+    <link rel="stylesheet" href="styles.css?v=80">
     <link rel="preload" as="image" href="assets/photo.jpg" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,8 +141,8 @@
         <section class="intro container" id="top" aria-labelledby="name">
             <div>
                 <h1 id="name">Md Eaftekhirul Islam</h1>
-                <p>I'm a software engineering student at Zhengzhou University. I’m interested in what makes AI systems reliable.</p>
-                <p>I built <a href="#p-llm-guard-bench">LLM Guard Bench</a> to compare how language models respond to the same prompt. When the answers differ, I want to know how much of that difference comes from the context the model saw and how much comes from the system it ran on.</p>
+                <p>I study software engineering at Zhengzhou University.</p>
+                <p>I’m interested in what makes AI systems reliable. I built <a href="#p-llm-guard-bench">LLM Guard Bench</a> to compare how language models answer the same prompt.</p>
                 <div class="introLinks">
                     <a href="Md-Eaftekhirul-Islam-CV.pdf?v=2" download>Download CV ↓</a>
                     <a href="https://github.com/eafte">GitHub ↗</a>
@@ -163,23 +156,20 @@
         <section class="section" id="work">
             <div class="container">
                 <header class="sec">
-
                     <h2 class="sec__title">Selected projects</h2>
-
                 </header>
 
                 <div class="work">
                     <article class="feature" id="p-llm-guard-bench">
                         <div>
-                            <span class="feature__no">01</span>
                             <h3 class="feature__title">LLM Guard Bench</h3>
                             <p class="feature__tagline">Private research prototype</p>
                             <ul class="tags" aria-label="Tech stack"><li>Python</li><li>asyncio</li><li>SQLite</li><li>JSONL</li></ul>
                         </div>
                         <div class="case">
-                            <p>A model refuses a request. Another request times out. Both leave me without the answer I asked for, but only one tells me anything about the model’s behaviour.</p>
-                            <p>I built a command-line tool that keeps execution errors separate from model verdicts. It saves each reply with its score so I can trace a summary back to individual responses.</p>
-                            <p>In December 2026, 1,077 pytest cases passed. They check the software. I still need to verify how accurately the automated judge scores responses.</p>
+                            <p>A refusal tells me how a model responded. A timeout tells me only that no answer arrived in time.</p>
+                            <p>My Python tool keeps those outcomes separate and saves each reply with its score so I can check the original response behind a result.</p>
+                            <p>1,077 pytest cases passed in December 2026. The automated judge’s accuracy remains unverified.</p>
                         </div>
                     </article>
 
@@ -187,13 +177,17 @@
                         <article class="project" id="p-ml-host-hardening">
 
                             <div class="project__content">
-                            <div class="project__head">
-                                <span class="project__no">02</span>
-                            </div>
                             <h3 class="project__title">ML Host Hardening</h3>
                             <p class="project__tagline">
-                                I put a FastAPI service behind nginx on an Ubuntu lab VM. Two TCP ports were open before and after the change, but clients could no longer reach the app directly.
+                                I put a FastAPI service behind nginx on an Ubuntu lab VM. The port count stayed the same, but clients could no longer reach the app directly.
                             </p>
+                            <details class="project__more">
+                                <summary class="project__moreSummary"><span class="project__moreTitle">Implementation and results</span></summary>
+                                <ul class="bullets">
+                                    <li>The scan showed ports 22 and 8000 before the change and 22 and 80 afterwards.</li>
+                                    <li>The Lynis hardening index rose from 61 to 71</li>
+                                    <li>Live sysctl checks found two settings quietly overridden by apport and UFW</li>
+                                </ul>
                             <ul class="tags" aria-label="Tech stack">
                                 <li>Ubuntu 24.04</li>
                                 <li>nginx</li>
@@ -203,19 +197,12 @@
                                 <li>Lynis</li>
                                 <li>SSH</li>
                             </ul>
-                            <details class="project__more">
-                                <summary class="project__moreSummary"><span class="project__moreTitle">How it works</span><span class="project__moreHint" aria-hidden="true"></span></summary>
-                                <ul class="bullets">
-                                    <li>Open TCP ports changed from 22 and 8000 to 22 and 80; nginx forwards only two routes</li>
-                                    <li>The Lynis hardening index rose from 61 to 71</li>
-                                    <li>Live sysctl checks found two settings quietly overridden by apport and UFW</li>
-                                </ul>
-                            </details>
-                            <div class="project__foot">
                                 <p class="result">
                                     <strong>Result:</strong> the systemd exposure score fell from 9.2 to 1.4. The lab still uses plain HTTP.
                                 </p>
-                                <div class="linksrow">
+                            </details>
+                            <div class="project__foot">
+                            <div class="linksrow">
                                     <a href="https://github.com/eafte/ml-host-hardening" target="_blank"
                                         rel="noopener noreferrer">Repository ↗</a>
                                     <a href="https://github.com/eafte/ml-host-hardening/blob/main/docs/REPORT.md" target="_blank"
@@ -228,13 +215,16 @@
                         </article>
 
                         <article class="project" id="p-electrical-supplier">
-
-                            <div class="project__head">
-                                <span class="project__no">03</span>
-                            </div>
-                            <h3 class="project__title">Electrical Supplier Website (B2B)</h3>
+                            <h3 class="project__title">Electrical Supplier Website</h3>
                             <p class="project__tagline">
                                 I built a catalog for MR INTERNATIONAL where buyers can request quotes and staff can manage products, brands and specifications.</p>
+                            <details class="project__more">
+                                <summary class="project__moreSummary"><span class="project__moreTitle">Implementation and results</span></summary>
+                                <ul class="bullets">
+                                    <li>Database for products, brands, categories, and quote requests, built with Prisma and SQLite</li>
+                                    <li>Admin area with signed JWT login, role-based add, edit, and delete access, and multi-file uploads</li>
+                                    <li>One Express server serves the API and the built React app on a single port</li>
+                                </ul>
                             <ul class="tags" aria-label="Tech stack">
                                 <li>React</li>
                                 <li>Vite</li>
@@ -243,19 +233,12 @@
                                 <li>Prisma</li>
                                 <li>SQLite</li>
                             </ul>
-                            <details class="project__more">
-                                <summary class="project__moreSummary"><span class="project__moreTitle">How it works</span><span class="project__moreHint" aria-hidden="true"></span></summary>
-                                <ul class="bullets">
-                                    <li>Database for products, brands, categories, and quote requests, built with Prisma and SQLite</li>
-                                    <li>Admin area with signed JWT login, role-based add, edit, and delete access, and multi-file uploads</li>
-                                    <li>One Express server serves the API and the built React app on a single port</li>
-                                </ul>
-                            </details>
-                            <div class="project__foot">
                                 <p class="result">
                                     <strong>Result:</strong> the catalog and quote requests share a SQLite database. A seeded copy supports local testing.
                                 </p>
-                                <div class="linksrow">
+                            </details>
+                            <div class="project__foot">
+                            <div class="linksrow">
                                     <a href="https://github.com/eafte/electrical-supplier-website" target="_blank"
                                         rel="noopener noreferrer">Repository ↗</a>
                                     <a href="https://github.com/eafte/electrical-supplier-website#quick-start"
@@ -267,15 +250,19 @@
                         </article>
 
                         <article class="project" id="p-iodex">
-
-                            <div class="project__head">
-                                <span class="project__no">04</span>
-                            </div>
-                            <h3 class="project__title">IODEX: GUI Expense Tracker</h3>
+                            <h3 class="project__title">IODEX Expense Tracker</h3>
                             <p class="project__tagline">
                                 A Python desktop expense tracker with automatic database migrations
                                 and unit tests.
                             </p>
+                            <details class="project__more">
+                                <summary class="project__moreSummary"><span class="project__moreTitle">Implementation and results</span></summary>
+                                <ul class="bullets">
+                                    <li>Tkinter interface to add, edit, and follow expenses, with error handling</li>
+                                    <li>SQLite database inside the app, with automatic schema migrations and transactions</li>
+                                    <li>Pandas and Plotly charts, with CSV and JSON import and export</li>
+                                    <li>Supports time zone selection</li>
+                                </ul>
                             <ul class="tags" aria-label="Tech stack">
                                 <li>Python</li>
                                 <li>Tkinter</li>
@@ -284,20 +271,12 @@
                                 <li>Plotly</li>
                                 <li>PyInstaller</li>
                             </ul>
-                            <details class="project__more">
-                                <summary class="project__moreSummary"><span class="project__moreTitle">How it works</span><span class="project__moreHint" aria-hidden="true"></span></summary>
-                                <ul class="bullets">
-                                    <li>Tkinter interface to add, edit, and follow expenses, with error handling</li>
-                                    <li>SQLite database inside the app, with automatic schema migrations and transactions</li>
-                                    <li>Pandas and Plotly charts, with CSV and JSON import and export</li>
-                                    <li>Supports time zone selection</li>
-                                </ul>
-                            </details>
-                            <div class="project__foot">
                                 <p class="result">
                                     <strong>Result:</strong> database tests check totals by category and reject negative amounts and missing categories.
                                 </p>
-                                <div class="linksrow">
+                            </details>
+                            <div class="project__foot">
+                            <div class="linksrow">
                                     <a href="https://github.com/eafte/IODEX_Expense_Tracker" target="_blank"
                                         rel="noopener noreferrer">Repository ↗</a>
                                     <a href="https://github.com/eafte/IODEX_Expense_Tracker/blob/main/QUICKSTART.md"
@@ -311,23 +290,21 @@
                         <article class="project" id="p-harmonycare">
 
                             <div class="project__content">
-                                <div class="project__head">
-                                    <span class="project__no">05</span>
-                                </div>
-                                <h3 class="project__title">HarmonyCare: Elderly Safety and Volunteer Response</h3>
+                                <h3 class="project__title">HarmonyCare</h3>
                                 <p class="project__tagline">
                                     Android coursework prototype for older adults to send alerts and volunteers to respond.</p>
-                                <ul class="tags" aria-label="Tech stack">
+                                
+                                <p class="project__roleline">
+                                    <strong>My role:</strong> I contributed to the architecture, testing and project documentation. Md Mahfujur Rahman Rakib wrote the application code.
+                                </p>
+                                <details class="project__more"><summary class="project__moreSummary"><span class="project__moreTitle">Technology</span></summary><ul class="tags" aria-label="Tech stack">
                                     <li>Java</li>
                                     <li>Android SDK 34</li>
                                     <li>Room</li>
                                     <li>MVVM</li>
                                     <li>Material Design</li>
                                     <li>AMap / OSMDroid</li>
-                                </ul>
-                                <p class="project__roleline">
-                                    <strong>My role:</strong> I contributed to the architecture, testing and project documentation. Md Mahfujur Rahman Rakib wrote the application code.
-                                </p>
+                                </ul></details>
                                 <div class="project__foot">
                                     <div class="linksrow">
                                         <a href="https://github.com/eafte/HarmonyCare" target="_blank"
@@ -348,10 +325,8 @@
         <section class="section" id="research">
             <div class="container">
                 <header class="sec">
-
                     <h2 class="sec__title">Research interests and coursework</h2>
                     <p class="sec__lede">While writing about GPU memory limits, I focused on how to fit a model into the available hardware. For graduate study, I want to examine what those engineering choices mean for the reliability of the answers people receive.</p>
-
                 </header>
 
                 <div class="papers">
@@ -417,9 +392,7 @@
         <section class="section" id="skills">
             <div class="container">
                 <header class="sec">
-
                     <h2 class="sec__title">Technical skills</h2>
-
                 </header>
 
                 <div class="stack">
@@ -476,9 +449,7 @@
         <section class="section" id="experience">
             <div class="container">
                 <header class="sec">
-
                     <h2 class="sec__title">Experience and leadership</h2>
-
                 </header>
 
                 <ol class="timeline">
@@ -545,9 +516,7 @@
         <section class="section" id="education">
             <div class="container">
                 <header class="sec">
-
                     <h2 class="sec__title">Education and certificates</h2>
-
                 </header>
 
                 <div class="edu">
@@ -601,7 +570,7 @@
                                 <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
                             </svg>
                             <h3 class="certs__title" id="certsTitle">Certifications &amp; Awards</h3>
-                        </header>
+                </header>
 
                         <ul class="certs__list">
                             <li class="cert">
@@ -628,10 +597,8 @@
         <section class="section" id="contact">
             <div class="container">
                 <header class="sec">
-
                     <h2 class="sec__title">Get in touch</h2>
                     <p class="sec__lede">I'm looking for a master's program, a research opportunity or a software engineering internship.</p>
-
                 </header>
 
                 <div class="contact">
@@ -725,7 +692,7 @@
 
 
 
-    <script src="script.js?v=16"></script>
+    <script src="script.js?v=17"></script>
 </body>
 
 </html>
