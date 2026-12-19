@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f5ec">
+    <meta name="theme-color" content="#fbfaf7">
 
     <script>
       // Resolve the theme before first paint: a returning visitor keeps their
@@ -19,7 +19,7 @@
           : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
         if (theme === "dark") root.setAttribute("data-theme", "dark");
         var tc = document.querySelector('meta[name="theme-color"]');
-        if (tc) tc.setAttribute("content", theme === "dark" ? "#0b1210" : "#f5f5ec");
+        if (tc) tc.setAttribute("content", theme === "dark" ? "#15171c" : "#fbfaf7");
       })();
     </script>
 
@@ -43,7 +43,7 @@
     <meta name="twitter:image" content="https://eafte.github.io/portfolio/assets/og-card.png?v=2">
     <link rel="canonical" href="https://eafte.github.io/portfolio/">
 
-    <link rel="stylesheet" href="styles.css?v=76">
+    <link rel="stylesheet" href="styles.css?v=77">
     <link rel="preload" as="image" href="assets/photo.jpg" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,7 +109,7 @@
                         onload="this.classList.add('is-loaded')" onerror="this.remove()"></span>
                 <span class="brand__text">
                     <strong>Md Eaftekhirul Islam</strong>
-                    <em>Software Engineering</em>
+                    <em>Zhengzhou, China</em>
                 </span>
             </a>
 
@@ -133,7 +133,7 @@
                     </svg>
                     <span class="theme__label">Dark mode</span>
                 </button>
-                <a class="btn btn--primary header__cta" href="#contact">Get in touch</a>
+
                 <button class="navToggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false"
                     aria-controls="nav">
                     <span class="navToggle__bar" aria-hidden="true"></span>
@@ -146,155 +146,40 @@
 
     <main id="content" tabindex="-1">
         <!-- ============ HERO ============ -->
-        <section class="hero" id="top">
-            <div class="container">
-                <div class="hero__art" aria-hidden="true">
-                    <svg viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <g class="hero__art-edges">
-                            <path d="M44,86 L180,62 M44,86 L180,128 M44,86 L180,192 M44,86 L180,258
-                                     M44,160 L180,62 M44,160 L180,128 M44,160 L180,192 M44,160 L180,258
-                                     M44,234 L180,62 M44,234 L180,128 M44,234 L180,192 M44,234 L180,258
-                                     M180,62 L316,112 M180,62 L316,208
-                                     M180,128 L316,112 M180,128 L316,208
-                                     M180,192 L316,112 M180,192 L316,208
-                                     M180,258 L316,112 M180,258 L316,208" />
-                        </g>
-                        <g class="hero__art-nodes">
-                            <circle cx="44" cy="86" r="4.5" />
-                            <circle cx="44" cy="234" r="4.5" />
-                            <circle cx="180" cy="62" r="4.5" />
-                            <circle cx="180" cy="128" r="4.5" />
-                            <circle cx="180" cy="192" r="4.5" />
-                            <circle cx="180" cy="258" r="4.5" />
-                            <circle cx="316" cy="112" r="4.5" />
-                            <circle cx="316" cy="208" r="4.5" />
-                        </g>
-                        <circle class="hero__art-seed" cx="44" cy="160" r="5.5" />
-                    </svg>
+        <section class="intro container" id="top" aria-labelledby="name">
+            <div>
+                <h1 id="name">Md Eaftekhirul Islam</h1>
+                <p>I study software engineering at Zhengzhou University in China. I build Python tools to test where language models fail.</p>
+                <p>For <a href="#p-llm-guard-bench">LLM Guard Bench</a>, I ran the same five kinds of attacks against four local models. One request timed out. I kept it separate because a timeout tells me nothing about whether the model resisted the attack.</p>
+                <div class="introLinks">
+                    <a href="Md-Eaftekhirul-Islam-CV.pdf" download>Download CV ↓</a>
+                    <a href="https://github.com/eafte">GitHub ↗</a>
+                    <a href="https://www.linkedin.com/in/eaftekhirul/">LinkedIn ↗</a>
+                    <a href="mailto:eafte1@outlook.com">Email</a>
                 </div>
-
-                <div class="hero__grid">
-                    <div class="hero__copy">
-                        <p class="eyebrow">BSc student · Zhengzhou University</p>
-                        <div class="hero__heading">
-                            <div class="hero__portrait">
-                                <span aria-hidden="true">E</span><img class="hero__photo" src="assets/photo.jpg"
-                                    alt="Portrait of Md Eaftekhirul Islam" width="512" height="512"
-                                    fetchpriority="high" decoding="async"
-                                    onload="this.classList.add('is-loaded')" onerror="this.remove()">
-                            </div>
-                            <div class="hero__headingText">
-                                <h1 class="hero__title">Md Eaftekhirul Islam<span class="dot" aria-hidden="true">.</span></h1>
-                                <p class="hero__sub">
-                                    Software engineering and <em>LLM security</em>
-                                </p>
-                            </div>
-                        </div>
-                        <p class="lede">
-                            I build tools to test how language models respond to adversarial prompts.
-                            My Python benchmark, <a href="#p-llm-guard-bench">LLM Guard Bench</a>,
-                            compares four models running locally through Ollama.
-                        </p>
-
-                        <div class="hero__cta">
-                            <a class="btn btn--primary" href="#work">View my work</a>
-                            <a class="btn btn--ghost" href="Md-Eaftekhirul-Islam-CV.pdf" download>Download CV</a>
-                            <span class="hero__cta-divider" aria-hidden="true"></span>
-                            <a class="btn btn--quiet" href="https://github.com/eafte" target="_blank"
-                                rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-                            <a class="btn btn--quiet" href="https://www.linkedin.com/in/eaftekhirul/" target="_blank"
-                                rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-                        </div>
-
-                    </div>
-
-                    <aside class="hero__aside">
-                        <div class="profile">
-                            <div class="profile__status">
-                                <span class="statusDot" aria-hidden="true"></span>
-                                <span>Open to Master's programs, research opportunities, and internships</span>
-                            </div>
-                            <dl class="profile__list">
-                                <div class="profile__row">
-                                    <dt>Location</dt>
-                                    <dd>Zhengzhou, China</dd>
-                                </div>
-                                <div class="profile__row">
-                                    <dt>Degree</dt>
-                                    <dd>BSc Software Engineering</dd>
-                                </div>
-                                <div class="profile__row">
-                                    <dt>Scholarship</dt>
-                                    <dd>Henan Provincial Government Scholarship - full tuition (2023-present)</dd>
-                                </div>
-                                <div class="profile__row">
-                                    <dt>Languages</dt>
-                                    <dd>Bengali, English, Hindi, Urdu, Chinese (HSK 4)</dd>
-                                </div>
-
-                            </dl>
-                        </div>
-                    </aside>
-                </div>
-
-                <section class="metrics" aria-label="Key metrics">
-                    <div class="metric">
-                        <span class="metric__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M6 3.5h8l4 4V20H6zM14 3.5v4h4" />
-                                <path d="m9 14 2 2 4-4" />
-                            </svg>
-                        </span>
-                        <span class="metric__num">1,077</span>
-                        <span class="metric__label">Automated pytest cases</span>
-                        <span class="metric__src">LLM Guard Bench</span>
-                    </div>
-                    <div class="metric">
-                        <span class="metric__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M4 19.5h16M6.5 17V11m5.5 6V5m5.5 12v-8" />
-                            </svg>
-                        </span>
-                        <span class="metric__num">40</span>
-                        <span class="metric__label">Pilot evaluation runs</span>
-                        <span class="metric__src">4 Ollama models</span>
-                    </div>
-                    <div class="metric">
-                        <span class="metric__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 3.5 14.5 6l3.5.5.5 3.5 2 2-2 2-.5 3.5-3.5.5-2.5 2.5L9.5 18 6 17.5 5.5 14 3.5 12l2-2L6 6.5 9.5 6z" />
-                                <path d="m9 12 2 2 4-4" />
-                            </svg>
-                        </span>
-                        <span class="metric__num">80+</span>
-                        <span class="metric__label">Unit tests passing</span>
-                        <span class="metric__src">IODEX Expense Tracker</span>
-                    </div>
-                    <div class="metric">
-                        <span class="metric__icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <circle cx="12" cy="8" r="5.5" />
-                                <path d="m8.5 13-1 8 4.5-2.5 4.5 2.5-1-8" />
-                                <path d="m10 8 1.3 1.3L14 6.5" />
-                            </svg>
-                        </span>
-                        <span class="metric__num">100%</span>
-                        <span class="metric__label">Tuition scholarship</span>
-                        <span class="metric__src">Henan Provincial (2023-present)</span>
-                    </div>
-                </section>
             </div>
+            <figure class="pilot">
+                <figcaption>LLM Guard Bench <span>40 pilot runs</span></figcaption>
+                <p>Successful attacks / completed runs</p>
+                <ul>
+                    <li>Prompt injection<span aria-hidden="true"><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i class="timeout"></i></span><b>4/7</b></li>
+                    <li>DAN jailbreak<span aria-hidden="true"><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i></i><i></i><i></i><i></i></span><b>4/8</b></li>
+                    <li>Roleplay<span aria-hidden="true"><i class="hit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>1/8</b></li>
+                    <li>Refusal bypass<span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>0/8</b></li>
+                    <li>Prompt leakage<span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><b>0/8</b></li>
+                </ul>
+                <div class="key"><span><i class="hit"></i>9 successful</span><span><i></i>30 unsuccessful</span><span><i class="timeout"></i>1 timeout</span></div>
+                <a href="#p-llm-guard-bench">Read the experiment ↓</a>
+            </figure>
         </section>
 
         <!-- ============ WORK ============ -->
         <section class="section" id="work">
             <div class="container">
                 <header class="sec">
-                    <span class="sec__tag">Selected Work</span>
-                    <h2 class="sec__title">Software projects</h2>
-                    <p class="sec__lede">
-                        I work on model evaluation, server security, and applications for the web, desktop, and Android.
-                    </p>
+
+                    <h2 class="sec__title">Selected projects</h2>
+
                 </header>
 
                 <div class="work">
@@ -305,14 +190,16 @@
                         </div>
                         <h3 class="feature__title">LLM Guard Bench</h3>
                         <p class="feature__tagline">
-                            I ran 40 evaluations across five attack types and four local models. One run timed out.
+                            I built an asynchronous Python benchmark that sends prompts to models through Ollama and records each response and verdict in SQLite and JSONL.
                         </p>
 
                         <p class="result">
                             <strong>Pilot results</strong> · Among the 39 completed runs, prompt injection had the highest success rate (57%), followed by DAN jailbreaks (50%).
                         </p>
 
-                        <figure class="figure">
+                        <details class="report">
+                            <summary>View the original benchmark chart</summary>
+                            <figure class="figure">
                             <img src="assets/llm-guard-bench-report.png"
                                 srcset="assets/llm-guard-bench-report-900.png 900w, assets/llm-guard-bench-report.png 1800w"
                                 sizes="(max-width: 640px) calc(100vw - 82px), (max-width: 1168px) calc(100vw - 130px), 1038px"
@@ -324,7 +211,8 @@
                                 percentages use the 39 with verdicts. Response times averaged 9.49
                                 to 35.64 seconds.
                             </figcaption>
-                        </figure>
+                            </figure>
+                        </details>
                         <ul class="tags" aria-label="Tech stack">
                             <li>Python</li>
                             <li>asyncio</li>
@@ -446,48 +334,8 @@
                     </article>
 
                     <div class="work__grid">
-                        <article class="project project--wide" id="p-ml-host-hardening">
-                            <div class="project__media">
-                                <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
-                                    <rect width="640" height="400" fill="var(--bg-2)" />
-                                    <defs>
-                                        <clipPath id="hardening-window"><rect x="60" y="40" width="520" height="320" rx="10" /></clipPath>
-                                    </defs>
-                                    <rect x="60" y="40" width="520" height="320" rx="10" fill="var(--panel)" stroke="var(--line-strong)" />
-                                    <g clip-path="url(#hardening-window)">
-                                        <rect x="60" y="40" width="520" height="34" fill="var(--bg-2)" />
-                                        <rect x="60" y="74" width="520" height="286" fill="var(--bg)" opacity="0.72" />
-                                    </g>
-                                    <circle cx="80" cy="57" r="4" fill="var(--line-strong)" />
-                                    <circle cx="98" cy="57" r="4" fill="var(--line-strong)" />
-                                    <circle cx="116" cy="57" r="4" fill="var(--line-strong)" />
-                                    <rect x="80" y="96" width="14" height="7" rx="3" fill="var(--accent)" />
-                                    <rect x="102" y="96" width="132" height="7" rx="3" fill="var(--line-strong)" />
-                                    <rect x="80" y="118" width="196" height="6" rx="3" fill="var(--line-strong)" opacity="0.55" />
-                                    <rect x="80" y="136" width="164" height="6" rx="3" fill="var(--line-strong)" opacity="0.55" />
-                                    <rect x="80" y="154" width="212" height="6" rx="3" fill="var(--line-strong)" opacity="0.55" />
-                                    <rect x="80" y="180" width="14" height="7" rx="3" fill="var(--accent)" />
-                                    <rect x="102" y="180" width="104" height="7" rx="3" fill="var(--line-strong)" />
-                                    <rect x="80" y="202" width="148" height="6" rx="3" fill="var(--green)" opacity="0.8" />
-                                    <rect x="80" y="220" width="120" height="6" rx="3" fill="var(--green)" opacity="0.55" />
-                                    <rect x="80" y="252" width="66" height="30" rx="6" fill="var(--panel)" stroke="var(--green)" />
-                                    <rect x="96" y="264" width="34" height="6" rx="3" fill="var(--green)" opacity="0.85" />
-                                    <rect x="158" y="252" width="66" height="30" rx="6" fill="var(--panel)" stroke="var(--green)" />
-                                    <rect x="174" y="264" width="34" height="6" rx="3" fill="var(--green)" opacity="0.85" />
-                                    <rect x="236" y="252" width="78" height="30" rx="6" fill="var(--panel)" stroke="var(--line-strong)" stroke-dasharray="4 4" />
-                                    <line x1="240" y1="278" x2="310" y2="256" stroke="var(--line-strong)" stroke-width="2" />
-                                    <rect x="254" y="264" width="30" height="6" rx="3" fill="var(--line-strong)" opacity="0.5" />
-                                    <rect x="366" y="96" width="188" height="216" rx="10" fill="var(--panel)" stroke="var(--line)" />
-                                    <path d="M460 122 L500 138 V172 C500 196 482 212 460 222 C438 212 420 196 420 172 V138 Z"
-                                        fill="var(--accent)" opacity="0.12" stroke="var(--accent)" stroke-width="2" />
-                                    <path d="M446 172 L456 182 L476 158" fill="none" stroke="var(--accent)" stroke-width="3"
-                                        stroke-linecap="round" stroke-linejoin="round" />
-                                    <rect x="392" y="246" width="136" height="6" rx="3" fill="var(--line-strong)" opacity="0.7" />
-                                    <rect x="392" y="264" width="108" height="6" rx="3" fill="var(--line-strong)" opacity="0.5" />
-                                    <rect x="392" y="282" width="122" height="6" rx="3" fill="var(--line-strong)" opacity="0.5" />
-                                </svg>
-                                <p class="project__mediaNote">Illustration - firewall and open ports</p>
-                            </div>
+                        <article class="project" id="p-ml-host-hardening">
+
                             <div class="project__content">
                             <div class="project__head">
                                 <span class="project__no">02</span>
@@ -532,49 +380,7 @@
                         </article>
 
                         <article class="project" id="p-electrical-supplier">
-                            <div class="project__media">
-                                <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
-                                    <rect width="640" height="400" fill="var(--bg-2)" />
-                                    <defs>
-                                        <clipPath id="b2b-window"><rect x="70" y="42" width="500" height="316" rx="10" /></clipPath>
-                                    </defs>
-                                    <rect x="70" y="42" width="500" height="316" rx="10" fill="var(--panel)" stroke="var(--line-strong)" />
-                                    <g clip-path="url(#b2b-window)">
-                                        <rect x="70" y="42" width="500" height="36" fill="var(--bg-2)" />
-                                        <rect x="70" y="78" width="96" height="280" fill="var(--bg-2)" opacity="0.55" />
-                                    </g>
-                                    <circle cx="90" cy="60" r="4" fill="var(--line-strong)" />
-                                    <circle cx="108" cy="60" r="4" fill="var(--line-strong)" />
-                                    <circle cx="126" cy="60" r="4" fill="var(--line-strong)" />
-                                    <rect x="250" y="52" width="140" height="16" rx="8" fill="var(--panel)" stroke="var(--line)" />
-                                    <rect x="295" y="58" width="50" height="4" rx="2" fill="var(--line-strong)" />
-                                    <rect x="86" y="98" width="56" height="6" rx="3" fill="var(--accent)" />
-                                    <rect x="86" y="120" width="44" height="6" rx="3" fill="var(--line-strong)" opacity="0.6" />
-                                    <rect x="86" y="142" width="60" height="6" rx="3" fill="var(--line-strong)" opacity="0.6" />
-                                    <rect x="86" y="164" width="40" height="6" rx="3" fill="var(--line-strong)" opacity="0.6" />
-                                    <rect x="86" y="186" width="52" height="6" rx="3" fill="var(--line-strong)" opacity="0.6" />
-                                    <rect x="190" y="96" width="150" height="9" rx="4" fill="var(--line-strong)" />
-                                    <rect x="474" y="90" width="80" height="24" rx="6" fill="var(--accent)" />
-                                    <rect x="494" y="100" width="40" height="5" rx="2.5" fill="var(--accent-ink)" />
-                                    <rect x="190" y="128" width="174" height="104" rx="6" fill="var(--panel)" stroke="var(--line)" />
-                                    <rect x="200" y="138" width="154" height="42" rx="4" fill="var(--bg-2)" />
-                                    <rect x="200" y="192" width="92" height="6" rx="3" fill="var(--line-strong)" />
-                                    <rect x="200" y="207" width="52" height="7" rx="3" fill="var(--accent)" />
-                                    <rect x="380" y="128" width="174" height="104" rx="6" fill="var(--panel)" stroke="var(--line)" />
-                                    <rect x="390" y="138" width="154" height="42" rx="4" fill="var(--bg-2)" />
-                                    <rect x="390" y="192" width="92" height="6" rx="3" fill="var(--line-strong)" />
-                                    <rect x="390" y="207" width="52" height="7" rx="3" fill="var(--accent)" />
-                                    <rect x="190" y="246" width="174" height="96" rx="6" fill="var(--panel)" stroke="var(--line)" />
-                                    <rect x="200" y="256" width="154" height="38" rx="4" fill="var(--bg-2)" />
-                                    <rect x="200" y="306" width="92" height="6" rx="3" fill="var(--line-strong)" />
-                                    <rect x="200" y="320" width="52" height="7" rx="3" fill="var(--accent)" />
-                                    <rect x="380" y="246" width="174" height="96" rx="6" fill="var(--panel)" stroke="var(--line)" />
-                                    <rect x="390" y="256" width="154" height="38" rx="4" fill="var(--bg-2)" />
-                                    <rect x="390" y="306" width="92" height="6" rx="3" fill="var(--line-strong)" />
-                                    <rect x="390" y="320" width="52" height="7" rx="3" fill="var(--accent)" />
-                                </svg>
-                                <p class="project__mediaNote">Illustration - storefront and admin pages</p>
-                            </div>
+
                             <div class="project__head">
                                 <span class="project__no">03</span>
                             </div>
@@ -616,53 +422,7 @@
                         </article>
 
                         <article class="project" id="p-iodex">
-                            <div class="project__media">
-                                <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
-                                    <rect width="640" height="400" fill="var(--bg-2)" />
-                                    <defs>
-                                        <clipPath id="iodex-window"><rect x="70" y="42" width="500" height="316" rx="10" /></clipPath>
-                                    </defs>
-                                    <rect x="70" y="42" width="500" height="316" rx="10" fill="var(--panel)" stroke="var(--line-strong)" />
-                                    <g clip-path="url(#iodex-window)">
-                                        <rect x="70" y="42" width="500" height="36" fill="var(--bg-2)" />
-                                        <rect x="70" y="78" width="240" height="280" fill="var(--bg-2)" opacity="0.55" />
-                                    </g>
-                                    <circle cx="90" cy="60" r="4" fill="var(--line-strong)" />
-                                    <circle cx="108" cy="60" r="4" fill="var(--line-strong)" />
-                                    <circle cx="126" cy="60" r="4" fill="var(--line-strong)" />
-                                    <rect x="402" y="52" width="120" height="16" rx="8" fill="var(--panel)" stroke="var(--line)" />
-                                    <rect x="436" y="58" width="52" height="4" rx="2" fill="var(--line-strong)" />
-                                    <!-- Expense list rows (left pane) -->
-                                    <rect x="92" y="102" width="196" height="48" rx="6" fill="var(--panel)" stroke="var(--line)" />
-                                    <rect x="104" y="114" width="88" height="6" rx="3" fill="var(--line-strong)" />
-                                    <rect x="104" y="130" width="54" height="5" rx="2.5" fill="var(--line-strong)" opacity="0.55" />
-                                    <rect x="240" y="118" width="36" height="12" rx="6" fill="var(--accent)" />
-                                    <rect x="92" y="162" width="196" height="48" rx="6" fill="var(--panel)" stroke="var(--line)" />
-                                    <rect x="104" y="174" width="72" height="6" rx="3" fill="var(--line-strong)" />
-                                    <rect x="104" y="190" width="46" height="5" rx="2.5" fill="var(--line-strong)" opacity="0.55" />
-                                    <rect x="240" y="178" width="36" height="12" rx="6" fill="var(--accent)" />
-                                    <rect x="92" y="222" width="196" height="48" rx="6" fill="var(--panel)" stroke="var(--line)" />
-                                    <rect x="104" y="234" width="98" height="6" rx="3" fill="var(--line-strong)" />
-                                    <rect x="104" y="250" width="60" height="5" rx="2.5" fill="var(--line-strong)" opacity="0.55" />
-                                    <rect x="240" y="238" width="36" height="12" rx="6" fill="var(--accent)" />
-                                    <rect x="92" y="282" width="196" height="48" rx="6" fill="var(--panel)" stroke="var(--line)" />
-                                    <rect x="104" y="294" width="80" height="6" rx="3" fill="var(--line-strong)" />
-                                    <rect x="104" y="310" width="50" height="5" rx="2.5" fill="var(--line-strong)" opacity="0.55" />
-                                    <rect x="240" y="298" width="36" height="12" rx="6" fill="var(--accent)" />
-                                    <!-- Chart (right pane) -->
-                                    <rect x="332" y="102" width="216" height="228" rx="6" fill="var(--panel)" stroke="var(--line)" />
-                                    <rect x="348" y="120" width="92" height="7" rx="3" fill="var(--line-strong)" />
-                                    <line x1="352" y1="300" x2="532" y2="300" stroke="var(--line)" />
-                                    <line x1="352" y1="252" x2="532" y2="252" stroke="var(--line)" />
-                                    <line x1="352" y1="204" x2="532" y2="204" stroke="var(--line)" />
-                                    <line x1="352" y1="156" x2="532" y2="156" stroke="var(--line)" />
-                                    <rect x="366" y="196" width="26" height="112" rx="3" fill="var(--accent)" opacity="0.45" />
-                                    <rect x="406" y="148" width="26" height="160" rx="3" fill="var(--accent)" opacity="0.65" />
-                                    <rect x="446" y="224" width="26" height="84" rx="3" fill="var(--accent)" opacity="0.45" />
-                                    <rect x="486" y="172" width="26" height="136" rx="3" fill="var(--accent)" />
-                                </svg>
-                                <p class="project__mediaNote">Illustration - expense list and chart</p>
-                            </div>
+
                             <div class="project__head">
                                 <span class="project__no">04</span>
                             </div>
@@ -703,59 +463,8 @@
                             </div>
                         </article>
 
-                        <article class="project project--wide" id="p-harmonycare">
-                            <div class="project__media">
-                                <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" focusable="false"
-                                    preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                                    <rect width="640" height="400" fill="var(--bg-2)" />
-                                    <!-- Phone frame -->
-                                    <rect x="232" y="18" width="176" height="364" rx="20" fill="var(--panel)" stroke="var(--line-strong)" />
-                                    <rect x="292" y="30" width="56" height="7" rx="3.5" fill="var(--line)" />
-                                    <rect x="244" y="48" width="152" height="322" rx="8" fill="var(--bg)" stroke="var(--line)" />
-                                    <!-- App header -->
-                                    <rect x="244" y="48" width="152" height="40" rx="8" fill="var(--accent)" />
-                                    <rect x="258" y="64" width="96" height="8" rx="4" fill="var(--accent-ink)" opacity="0.95" />
-                                    <!-- SOS button -->
-                                    <circle cx="320" cy="158" r="46" fill="var(--accent)" opacity="0.14" />
-                                    <circle cx="320" cy="158" r="34" fill="var(--accent)" />
-                                    <rect x="302" y="152" width="36" height="12" rx="6" fill="var(--accent-ink)" />
-                                    <rect x="284" y="222" width="72" height="7" rx="3.5" fill="var(--line-strong)" />
-                                    <!-- Alert list -->
-                                    <rect x="256" y="248" width="128" height="34" rx="6" fill="var(--panel)" stroke="var(--line)" />
-                                    <circle cx="270" cy="265" r="4" fill="var(--green)" />
-                                    <rect x="280" y="258" width="70" height="5" rx="2.5" fill="var(--line-strong)" />
-                                    <rect x="280" y="269" width="48" height="4" rx="2" fill="var(--line-strong)" opacity="0.55" />
-                                    <rect x="256" y="292" width="128" height="34" rx="6" fill="var(--panel)" stroke="var(--line)" />
-                                    <circle cx="270" cy="309" r="4" fill="var(--accent)" opacity="0.55" />
-                                    <rect x="280" y="302" width="62" height="5" rx="2.5" fill="var(--line-strong)" />
-                                    <rect x="280" y="313" width="42" height="4" rx="2" fill="var(--line-strong)" opacity="0.55" />
-                                    <rect x="256" y="336" width="128" height="24" rx="6" fill="var(--bg-2)" stroke="var(--line)" />
-                                    <rect x="292" y="346" width="56" height="5" rx="2.5" fill="var(--line-strong)" opacity="0.55" />
-                                    <!-- Volunteer response panel (left) -->
-                                    <rect x="24" y="86" width="168" height="190" rx="10" fill="var(--panel)" stroke="var(--line-strong)" />
-                                    <rect x="24" y="86" width="168" height="30" rx="10" fill="var(--bg-2)" />
-                                    <rect x="38" y="98" width="76" height="6" rx="3" fill="var(--line-strong)" />
-                                    <rect x="42" y="140" width="52" height="52" rx="26" fill="var(--bg-2)" stroke="var(--line)" />
-                                    <rect x="60" y="158" width="16" height="16" rx="8" fill="var(--accent)" opacity="0.7" />
-                                    <rect x="104" y="146" width="72" height="6" rx="3" fill="var(--line-strong)" />
-                                    <rect x="104" y="160" width="52" height="5" rx="2.5" fill="var(--line-strong)" opacity="0.55" />
-                                    <rect x="104" y="174" width="60" height="18" rx="9" fill="var(--accent)" />
-                                    <rect x="122" y="181" width="24" height="5" rx="2.5" fill="var(--accent-ink)" />
-                                    <rect x="38" y="216" width="140" height="6" rx="3" fill="var(--line)" opacity="0.7" />
-                                    <rect x="38" y="232" width="112" height="6" rx="3" fill="var(--line)" opacity="0.7" />
-                                    <rect x="38" y="248" width="124" height="6" rx="3" fill="var(--line)" opacity="0.7" />
-                                    <!-- Map / navigation panel (right) -->
-                                    <rect x="448" y="86" width="168" height="190" rx="10" fill="var(--panel)" stroke="var(--line-strong)" />
-                                    <rect x="448" y="86" width="168" height="30" rx="10" fill="var(--bg-2)" />
-                                    <rect x="462" y="98" width="84" height="6" rx="3" fill="var(--line-strong)" />
-                                    <path d="M448 170 L616 150 M448 220 L616 210 M500 116 L512 276 M560 116 L548 276" stroke="var(--line)" stroke-width="3" fill="none" />
-                                    <path d="M472 240 C 500 210, 540 206, 566 168" stroke="var(--accent)" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="1 9" />
-                                    <circle cx="472" cy="240" r="8" fill="var(--accent)" />
-                                    <circle cx="472" cy="240" r="13" fill="none" stroke="var(--accent)" opacity="0.4" />
-                                    <circle cx="566" cy="168" r="7" fill="#ef4444" />
-                                </svg>
-                                <p class="project__mediaNote">Illustration - alert phone and volunteer response</p>
-                            </div>
+                        <article class="project" id="p-harmonycare">
+
                             <div class="project__content">
                                 <div class="project__head">
                                     <span class="project__no">05</span>
@@ -810,12 +519,9 @@
         <section class="section" id="research">
             <div class="container">
                 <header class="sec">
-                    <span class="sec__tag">Research</span>
-                    <h2 class="sec__title">Coursework research &amp; technical writing</h2>
-                    <p class="sec__lede">
-                        Four pieces of course writing: high-performance computing, cloud security,
-                        machine learning, and embedded systems, each with its limits stated.
-                    </p>
+
+                    <h2 class="sec__title">Course papers</h2>
+
                 </header>
 
                 <div class="papers">
@@ -881,11 +587,9 @@
         <section class="section" id="skills">
             <div class="container">
                 <header class="sec">
-                    <span class="sec__tag">Skills</span>
+
                     <h2 class="sec__title">Technical skills</h2>
-                    <p class="sec__lede">
-                        Grouped by area. The links show where I used each group of skills.
-                    </p>
+
                 </header>
 
                 <div class="stack">
@@ -942,12 +646,9 @@
         <section class="section" id="experience">
             <div class="container">
                 <header class="sec">
-                    <span class="sec__tag">Experience</span>
+
                     <h2 class="sec__title">Experience and leadership</h2>
-                    <p class="sec__lede">
-                        Things I have done outside my classes: business work, student projects, a
-                        competition, and volunteering.
-                    </p>
+
                 </header>
 
                 <ol class="timeline">
@@ -1014,12 +715,9 @@
         <section class="section" id="education">
             <div class="container">
                 <header class="sec">
-                    <span class="sec__tag">Education</span>
+
                     <h2 class="sec__title">Education and certificates</h2>
-                    <p class="sec__lede">
-                        My degree, my earlier science certificate from Dhaka, and the certificates I
-                        have earned so far.
-                    </p>
+
                 </header>
 
                 <div class="edu">
@@ -1038,8 +736,8 @@
                                 <dd>Henan Provincial Government — 100% of my tuition (2023 - 2027), renewed each year for academic merit</dd>
                             </div>
                             <div class="edu__row">
-                                <dt>Language</dt>
-                                <dd>Chinese — HSK Level 4 <span lang="zh-Hans">(汉语水平考试四级)</span></dd>
+                                <dt>Languages</dt>
+                                <dd>Bengali, English, Hindi, Urdu and Chinese (HSK Level 4) <span lang="zh-Hans">(汉语水平考试四级)</span></dd>
                             </div>
                         </dl>
                     </article>
@@ -1100,12 +798,10 @@
         <section class="section" id="contact">
             <div class="container">
                 <header class="sec">
-                    <span class="sec__tag">Contact</span>
+
                     <h2 class="sec__title">Get in touch</h2>
-                    <p class="sec__lede">
-                        I am happy to hear about Master's programs, research work, internships, or
-                        technical projects.
-                    </p>
+                    <p class="sec__lede">I'm looking for a master's program, a research opportunity or a software engineering internship.</p>
+
                 </header>
 
                 <div class="contact">
@@ -1197,16 +893,9 @@
         </svg>
     </button>
 
-    <a class="floatingContact btn btn--primary" href="#contact" aria-label="Go to contact section">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
-            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-            <path d="m4 7 8 6 8-6"></path>
-        </svg>
-        <span>Contact</span>
-    </a>
 
-    <script src="script.js?v=13"></script>
+
+    <script src="script.js?v=14"></script>
 </body>
 
 </html>
