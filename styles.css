@@ -35,13 +35,10 @@
     0 16px 36px -24px rgb(var(--shadow-rgb) / 0.12);
   --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
 
-  /* Content width: fluid, so the page holds the full screen on desktop
-     instead of floating as a narrow 1120px column (58% of a 1920px
-     monitor). The cap only engages past ~1900px so lines and cards
-     stay readable on ultrawide displays. */
-  --max: 1760px;
-  --radius: 8px;
-  --radius-sm: 6px;
+  /* Editorial reading width, shared by every section. */
+  --max: 1320px;
+  --radius: 12px;
+  --radius-sm: 8px;
 
   /* Hero accent wash. 8% is the ceiling: faint text over it measures
      4.64:1, and at 10% it lands exactly on the 4.5:1 line. */
@@ -67,23 +64,18 @@
   --s9: 48px;
   --s10: 64px;
 
-  /* Desktop spacing roles. Every gap on the page resolves to one of these,
-     so a block always sits the same distance from its neighbour instead of
-     whatever value the last component happened to use.
-     The important invariant is --gap-card (56) > --pad-card (40): when the
-     gap between two cards equals the padding inside them, the borders stop
-     doing their job and the section reads as one continuous mesh. */
-  --pad-section: 112px;       /* section top/bottom, and anchor offset */
-  --gap-zone: 56px;           /* section heading -> its content */
-  --gap-card: 56px;           /* card -> card */
-  --pad-card: 40px;           /* inside a card */
+  /* Fluid spacing roles: section, group, card and content. */
+  --pad-section: clamp(72px, 7vw, 104px);       /* section top/bottom, and anchor offset */
+  --gap-zone: clamp(28px, 3vw, 44px);           /* section heading -> its content */
+  --gap-card: clamp(20px, 2.5vw, 36px);           /* card -> card */
+  --pad-card: clamp(24px, 2.5vw, 36px);           /* inside a card */
   --gap-block: 24px;          /* block -> block inside a card */
   --gap-hair: 8px;            /* a label and its own sub-line */
 
   /* Hero padding is tokenised too: the #top anchor subtracts it so the
      heading lands just below the sticky header. */
-  --hero-pad-top: 96px;
-  --hero-pad-bottom: 80px;
+  --hero-pad-top: clamp(56px, 6vw, 88px);
+  --hero-pad-bottom: clamp(48px, 5vw, 72px);
 
   --serif: "Spectral", "Georgia", "Times New Roman", serif;
   --sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
@@ -212,7 +204,7 @@ main[tabindex="-1"]:focus-visible {
 }
 
 .container {
-  width: min(var(--max), calc(100% - clamp(48px, 5vw, 112px)));
+  width: min(var(--max), calc(100% - clamp(48px, 8vw, 120px)));
   margin: 0 auto;
 }
 
@@ -807,7 +799,7 @@ main[tabindex="-1"]:focus-visible {
   position: relative;
   background: var(--panel);
   border: 1px solid var(--line);
-  border-top: 3px solid var(--accent);
+  
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   overflow: hidden;
@@ -924,7 +916,7 @@ main[tabindex="-1"]:focus-visible {
   height: 50px;
   display: grid;
   place-items: center;
-  border: 1.5px solid var(--line-strong);
+  border: 1px solid var(--line-strong);
   border-radius: 50%;
   color: var(--accent);
   background: color-mix(in srgb, var(--accent) 5%, var(--panel));
@@ -1682,7 +1674,7 @@ main[tabindex="-1"]:focus-visible {
 }
 
 .paper {
-  border-top: 2px solid var(--line-strong);
+  border-top: 1px solid var(--line-strong);
   padding-top: var(--s6);
   display: flex;
   flex-direction: column;
@@ -1925,7 +1917,7 @@ main[tabindex="-1"]:focus-visible {
 .cert {
   min-width: 0;
   padding-top: var(--s4);
-  border-top: 2px solid var(--line-strong);
+  border-top: 1px solid var(--line-strong);
 }
 
 .cert__name {
@@ -2144,7 +2136,7 @@ main[tabindex="-1"]:focus-visible {
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: min(var(--max), calc(100% - clamp(48px, 5vw, 112px)));
+  width: min(var(--max), calc(100% - clamp(48px, 8vw, 120px)));
   height: 2px;
   background: var(--line-strong);
 }
@@ -3118,29 +3110,35 @@ html:not(.js) .hero__photo {
   .hero, .project, .paper, .metric, .edu__card { break-inside: avoid; }
 }
 
-/* V2: restrained editorial polish, preserving existing responsive layout. */
+
+/* Screen surfaces: one edge, one radius, no stacked outlines. */
 @media screen {
+  :root {
+    --shadow: 0 8px 28px -22px rgb(var(--shadow-rgb) / 0.24);
+  }
+  [data-theme="dark"] {
+    --shadow: 0 8px 28px -22px rgb(0 0 0 / 0.65);
+  }
+  .profile, .feature, .project, .edu__card, .contact__panel, .certs {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .metrics { background: transparent; box-shadow: none; }
+  .hero__portrait { box-shadow: none; border: 1px solid var(--line-strong); }
   .hero__headingText .hero__sub { max-width: 32ch; line-height: 1.35; }
-  .hero__portrait { border-radius: 14px; }
-  .profile, .metric, .feature, .project, .edu__card, .contact__panel {
-    border-radius: 14px;
-  }
-  .profile, .feature {
-    box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--accent) 7%, transparent);
-  }
   .metric__num { font-variant-numeric: tabular-nums; letter-spacing: -0.035em; }
   .sec__title { letter-spacing: -0.025em; text-wrap: balance; }
   .sec__lede, .lede { text-wrap: pretty; }
-  .btn { border-radius: 9px; }
+  .btn { border-radius: var(--radius-sm); }
   .btn:focus-visible, .nav a:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
   }
-  .feature { border-top: 3px solid var(--accent); }
 }
-@media screen and (min-width: 1100px) {
+@media screen and (min-width: 1101px) {
   .hero__grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
-  .hero__copy .lede { max-width: 62ch; }
+  .hero__copy .lede { max-width: 60ch; }
 }
 @media screen and (max-width: 480px) {
   .hero__headingText .hero__sub { font-size: 1.05rem; }
