@@ -3117,3 +3117,36 @@ html:not(.js) .hero__photo {
      cannot, and forcing it only leaves half-blank pages. */
   .hero, .project, .paper, .metric, .edu__card { break-inside: avoid; }
 }
+
+/* V2: restrained editorial polish, preserving existing responsive layout. */
+@media screen {
+  .hero__headingText .hero__sub { max-width: 32ch; line-height: 1.35; }
+  .hero__portrait { border-radius: 14px; }
+  .profile, .metric, .feature, .project, .edu__card, .contact__panel {
+    border-radius: 14px;
+  }
+  .profile, .feature {
+    box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--accent) 7%, transparent);
+  }
+  .metric__num { font-variant-numeric: tabular-nums; letter-spacing: -0.035em; }
+  .sec__title { letter-spacing: -0.025em; text-wrap: balance; }
+  .sec__lede, .lede { text-wrap: pretty; }
+  .btn { border-radius: 9px; }
+  .btn:focus-visible, .nav a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .feature { border-top: 3px solid var(--accent); }
+}
+@media screen and (min-width: 1100px) {
+  .hero__grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+  .hero__copy .lede { max-width: 62ch; }
+}
+@media screen and (max-width: 480px) {
+  .hero__headingText .hero__sub { font-size: 1.05rem; }
+  .hero__title { overflow-wrap: anywhere; }
+  .metric__num { font-size: clamp(1.65rem, 7vw, 2rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
