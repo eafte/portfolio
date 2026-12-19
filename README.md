@@ -24,7 +24,7 @@ Open http://localhost:8000/ in a browser. You can also open `index.html` directl
 index.html                       Page content and metadata
 styles.css                       Layout, themes, responsive and print styles
 script.js                        Navigation and interactive behavior
-assets/                          Portrait, social card, and project chart
+assets/                          Portrait and social card
 favicon*.png, favicon.svg        Browser icons
 apple-touch-icon.png             Apple touch icon
 Md-Eaftekhirul-Islam-CV.pdf      Current CV
@@ -47,7 +47,7 @@ The checks cover local links, section IDs, metadata, and the sitemap. They also 
 ## Updating and deployment
 
 - Edit page content and metadata in `index.html`, styles in `styles.css`, and interactions in `script.js`.
-- Keep the site consistent with the current PDF CV. Review `TODO.md` before changing project illustrations.
+- Keep the site consistent with the current PDF CV.
 - When updating `styles.css` or `script.js`, increment the corresponding `?v=` number in `index.html` to refresh cached files.
 - GitHub Pages publishes the repository root from the `main` branch. Changes appear on the live site after they are merged into `main`.
 

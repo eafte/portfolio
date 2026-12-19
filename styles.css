@@ -686,181 +686,6 @@ main[tabindex="-1"]:focus-visible {
   max-width: 60ch;
 }
 
-/* Data figure (e.g. the benchmark report) */
-.figure {
-  margin: var(--s6) 0 0;
-}
-
-.figure img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--panel);
-  box-shadow: 0 4px 16px -8px rgb(var(--shadow-rgb) / 0.12);
-}
-
-.figure figcaption {
-  margin-top: var(--s4);
-  color: var(--muted);
-  font-size: 0.85rem;
-  line-height: 1.6;
-  max-width: 70ch;
-}
-
-/* Data tables (benchmark results) - collapsed by default so the card
-   stays scannable; the summary works like a native button. */
-.results {
-  margin-top: var(--s7);
-  padding-top: var(--s5);
-  border-top: 1px solid var(--line);
-}
-
-.results__summary {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s4);
-  cursor: pointer;
-  border-radius: 6px;
-  padding: 10px 0;
-  min-height: 44px;
-}
-
-.results__summary::-webkit-details-marker {
-  display: none;
-}
-
-.results__title {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 1.1rem;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.results__title::after {
-  content: "+";
-  font-family: var(--sans);
-  font-weight: 600;
-  color: var(--accent);
-  font-size: 1.15rem;
-  line-height: 1;
-  transition: transform 200ms var(--ease);
-}
-
-.results[open] .results__title::after {
-  transform: rotate(45deg);
-}
-
-.results__hint {
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-/* Without JS the hint would lie once expanded, so hide it there.
-   With JS the label flips to "Hide tables" and stays useful. */
-.results[open] .results__hint {
-  display: none;
-}
-
-.js .results[open] .results__hint {
-  display: inline;
-}
-
-.results__summary:hover .results__title,
-.results__summary:hover .results__hint {
-  color: var(--accent);
-}
-
-.results .tablewrap:first-of-type {
-  margin-top: var(--s4);
-}
-
-/* Tables keep a readable minimum width and scroll sideways on small
-   screens instead of forcing the whole card off-screen. */
-.tablewrap {
-  max-width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  border-radius: var(--radius-sm);
-}
-
-.tablewrap + .tablewrap {
-  margin-top: var(--s6);
-}
-
-.rtable {
-  width: 100%;
-  min-width: 540px;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.rtable caption {
-  caption-side: top;
-  text-align: left;
-  color: var(--muted);
-  font-size: 0.82rem;
-  line-height: 1.5;
-  padding-bottom: var(--s3);
-  max-width: 68ch;
-}
-
-.rtable th,
-.rtable td {
-  padding: 10px var(--s3);
-  border-bottom: 1px solid var(--line);
-  text-align: right;
-}
-
-.rtable th {
-  font-weight: 600;
-}
-
-.rtable thead th {
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  border-bottom: 1px solid var(--line-strong);
-}
-
-.rtable thead th:first-child,
-.rtable tbody th {
-  text-align: left;
-}
-
-.rtable tbody th {
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.rtable tbody tr:last-child th,
-.rtable tbody tr:last-child td {
-  border-bottom: none;
-}
-
-.rtable__total th,
-.rtable__total td {
-  border-top: 1px solid var(--line-strong);
-  color: var(--ink);
-}
-
-.rtable__total th {
-  font-weight: 600;
-}
-
 .tags {
   list-style: none;
   display: flex;
@@ -2358,7 +2183,7 @@ html:not(.js) .hero__photo {
 }
 
 
-/* The opening figure groups results by outcome, not run order. */
+/* Public lab comparison */
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
@@ -2374,24 +2199,21 @@ html:not(.js) .hero__photo {
 }
 .intro p { color: var(--ink-soft); margin: 0 0 16px; line-height: 1.65; }
 .intro > div > p:first-of-type { color: var(--ink); font-size: clamp(1.1rem, 1.5vw, 1.28rem); line-height: 1.5; }
-.intro a, .report summary { color: var(--accent); text-decoration: underline; text-underline-offset: .23em; text-decoration-thickness: 1px; }
+.intro a { color: var(--accent); text-decoration: underline; text-underline-offset: .23em; text-decoration-thickness: 1px; }
 .intro a:hover { color: var(--accent-deep); text-decoration-thickness: 2px; }
 .introLinks { display: flex; flex-wrap: wrap; column-gap: 22px; margin-top: 20px; }
-.introLinks a, .pilot a { display: inline-flex; align-items: center; min-height: 44px; font-size: .94rem; font-weight: 600; }
-.pilot { margin: 0; border-top: 2px solid var(--ink); padding-top: 16px; min-width: 0; }
-.pilot figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap; font: 600 1.32rem/1.2 var(--serif); }
-.pilot figcaption span, .pilot b { font: 500 .82rem/1.5 ui-monospace, monospace; }
-.pilot p { font-size: .84rem; margin: 6px 0 20px; }
-.pilot ul { padding: 0; margin: 0; list-style: none; }
-.pilot li { display: grid; grid-template-columns: 8.2em 1fr 3ch; align-items: center; gap: 12px; font-size: .9rem; min-height: 34px; }
-.pilot li span { display: grid; grid-template-columns: repeat(8,1fr); gap: 4px; }
-.pilot i { display: inline-block; background: var(--line); height: 16px; }
-.pilot .hit { background: var(--accent); }
-.pilot .timeout { background: repeating-linear-gradient(135deg,transparent 0 3px,var(--muted) 3px 4px); border: 1px solid var(--muted); }
-.key { padding: 14px 0 10px; margin-top: 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .8rem; color: var(--ink-soft); }
-.key i { width: 10px; height: 10px; margin-right: 6px; }
-.report { margin-block: 16px; }
-.report summary { cursor: pointer; padding-block: 8px; }
+.introLinks a, .lab a { display: inline-flex; align-items: center; min-height: 44px; font-size: .94rem; font-weight: 600; }
+.lab { margin: 0; border-top: 2px solid var(--ink); padding-top: 16px; min-width: 0; }
+.lab figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap; font: 600 1.32rem/1.2 var(--serif); }
+.lab figcaption span { font: 500 .82rem/1.5 ui-monospace, monospace; }
+.lab p { font-size: .84rem; margin: 6px 0 20px; }
+.lab table { width: 100%; border-collapse: collapse; font-size: clamp(.78rem, 1.25vw, .95rem); margin-block: 18px; font-variant-numeric: tabular-nums; }
+.lab th, .lab td { padding: 10px 0; text-align: right; border-bottom: 1px solid var(--line); }
+.lab th:first-child { text-align: left; font-weight: 500; }
+.lab td:last-child { color: var(--accent); font-weight: 600; }
+.lab th + th, .lab td { padding-left: 6px; }
+.lab { min-width: 0; }
+.intro > div { min-width: 0; overflow-wrap: anywhere; }
 @media screen {
   .theme, .header.is-scrolled { border: 0; box-shadow: none; background-color: var(--bg); }
   .section { padding: 0 0 clamp(48px,7vw,92px); scroll-margin-top: 16px; }
@@ -2417,10 +2239,8 @@ html:not(.js) .hero__photo {
   .intro h1 { font-size: clamp(1.9rem, 8vw, 3.2rem); }
 }
 @media (max-width: 480px) {
-  .pilot li { font-size: .8rem; gap: 6px; }
-  .pilot li span { gap: 2px; }
   .introLinks { column-gap: 16px; }
 }
 @media print {
-  .pilot { print-color-adjust: exact; }
+  .lab { print-color-adjust: exact; }
 }
