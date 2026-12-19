@@ -17,9 +17,7 @@ Work through P0 → P1 → P2. Check boxes as you go.
 - [x] **6. Fix metrics row** — hero shows `HSK 4 · Certified` (move `194/300` to Education
       only); replace `450+ timezones` metric with an earned one
       (e.g. `5.00/5.00 HSC GPA`, `Full-tuition scholarship`, or `13k+ lines`)
-- [x] **7. Fix Result wording** (LLM Guard Bench) — clarify "0/8 runs vulnerable across
-      all 4 local models" → "0 vulnerable out of 8 runs per category — holding across
-      all 4 models"
+- [x] **7. Fix result wording** for the featured project.
 - [x] **8. Reframe research-interests line** — replace "rather than by claiming training
       experience I do not have yet" with a positive framing
       (e.g. "Currently building applied-ML foundations through evaluation work…")
@@ -94,9 +92,7 @@ The PDF CV (`10/2026`) is treated as the source of truth; the site now matches i
       nav entry between Work and Skills.
 - [x] **Competition upgraded** — "Competitor" → **Certificate of Honor**
       (School of International Education, ZZU, Oct 2025).
-- [x] **LLM Guard Bench** — CV engineering facts folded in (717 pytest cases,
-      ~50.2 MiB peak RSS, O(1) growth to 1M+ records, strict MyPy), keeping the
-      adversarial results already on the page.
+- [x] Align the public project overview and CV.
 - [x] **Dates corrected** — HSC `Jun 2019 - Dec 2021`; degree marked
       `Jun 2027 (expected)`.
 - [x] **"Deployed" corrected** — the B2B result no longer claims deployment;
@@ -188,8 +184,7 @@ padding matches every other card. No project imagery was added or replaced.
 ### Stage 3 — Improve the first-pass scan
 
 - [x] Reduce competition in the hero while preserving the important facts and links.
-- [x] Make the featured LLM Guard Bench card easier to scan; retain detailed
-      methodology and tables for visitors who want them.
+- [x] Keep private research details outside public project summaries.
 - [x] Remove repeated hero/profile identity and focus content without dropping
       the underlying qualifications or contact links.
 - [x] Restyle the existing four verified metrics as an icon-led, responsive proof
