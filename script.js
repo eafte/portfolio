@@ -235,22 +235,9 @@
     observedSections.forEach((sec) => navObserver.observe(sec));
   }
 
-  // ---------- Expandable result tables ----------
-  // The summary label used to be hidden when open, leaving an empty slot.
-  // Keep it visible and flip the wording instead.
-  document.querySelectorAll("details.results").forEach((details) => {
-    const hint = details.querySelector(".results__hint");
-    if (!hint) return;
-    const sync = () => {
-      hint.textContent = details.open ? "Hide tables" : "Show tables";
-    };
-    sync();
-    details.addEventListener("toggle", sync);
-  });
-
   // ---------- Print: expand disclosures ----------
   // A printed page cannot be clicked open, so print with every <details>
-  // expanded (project workings and the benchmark tables alike), then put
+  // expanded, then put
   // each one back exactly as the visitor left it.
   const allDetails = document.querySelectorAll("details");
   if (allDetails.length) {
