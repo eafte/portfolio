@@ -94,7 +94,9 @@
 
   if (navToggle && nav) {
     navToggle.addEventListener("click", () => {
-      setNavState(!nav.classList.contains("is-open"));
+      const open = !nav.classList.contains("is-open");
+      setNavState(open);
+      if (open) nav.querySelector("a").focus();
     });
 
     nav.addEventListener("click", (ev) => {
@@ -116,6 +118,10 @@
       }
     });
 
+    document.addEventListener("focusin", (event) => {
+      if (event.target !== navToggle && !nav.contains(event.target)) closeNav(false);
+    });
+
     // Keyboard: Escape closes and returns focus to the trigger.
     document.addEventListener("keydown", (ev) => {
       if (ev.key === "Escape" || ev.key === "Esc") closeNav(true);
@@ -133,15 +139,13 @@
   }
 
   // ---------- Scroll controls ----------
-  const header = document.querySelector(".header");
   const toTop = document.getElementById("toTop");
   const motionPreference =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  if (header || toTop) {
+  if (toTop) {
     let ticking = false;
     const syncScrollControls = () => {
-      if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
       const showAfter = Math.max(window.innerHeight * 1.2, 600);
       if (toTop) {
         toTop.classList.toggle("is-visible", window.scrollY > showAfter);
