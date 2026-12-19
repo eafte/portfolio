@@ -95,8 +95,7 @@ The PDF CV (`10/2026`) is treated as the source of truth; the site now matches i
 - [x] Align the public project overview and CV.
 - [x] **Dates corrected** — HSC `Jun 2019 - Dec 2021`; degree marked
       `Jun 2027 (expected)`.
-- [x] **"Deployed" corrected** — the B2B result no longer claims deployment;
-      it matches the CV's "deploy-ready, in end-to-end testing".
+- [x] Keep the B2B project description consistent with the CV.
 - [x] **WeChat in Contact** — reverted Oct 2026; the handle is private.
       Languages extended with Hindi + Urdu.
 - [x] **Certifications block** — HSK 4 (CTI, May 2026), Udemy Cyber Security &
