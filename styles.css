@@ -1,51 +1,29 @@
-/* ============================================================
-   Md Eaftekhirul Islam - portfolio
-   One family, two keys: warm ivory in light, forest graphite in dark.
-   Light carries deep forest ink with a mid-forest accent; dark carries
-   soft ivory with acid mint. Acid mint reaches only 1.6:1 on white, so it
-   stays in dark mode and in fills that carry --accent-ink.
-   ============================================================ */
-
 :root {
   color-scheme: light;
+  --bg: #fbfaf7;
+  --bg-2: #f0efec;
+  --panel: #ffffff;
+  --ink: #191c23;
+  --ink-soft: #363c48;
+  --muted: #515967;
+  --faint: #59616e;
+  --line: #d8d9dc;
+  --line-strong: #b7bbc3;
+  --accent: #254eb8;
+  --accent-deep: #163987;
+  --accent-ink: #ffffff;
 
-  /* Warm ivory paper, deep forest ink.
-     Every text colour clears WCAG AA (4.5:1) on bg, bg-2 and panel;
-     the measured value is noted beside each. */
-  --bg: #f5f5ec;              /* warm ivory */
-  --bg-2: #ededdf;            /* a shade deeper, for insets */
-  --panel: #ffffff;           /* pure white cards */
-  --ink: #20382a;             /* 11.54:1 on --bg, 12.65:1 on --panel */
-  --ink-soft: #44554b;        /* 7.24:1 on --bg */
-  --muted: #52645a;           /* 5.75:1 on --bg, 5.34:1 on bg-2 */
-  --faint: #5a6b5f;           /* 5.17:1 on --bg, 4.80:1 on bg-2 */
-  --line: #d5d8c6;
-  --line-strong: #c6cbb8;
-
-  /* Accent is a distinct mid-forest, not the heading colour: at 5.75:1 it
-     reads as green rather than as bold text, so eyebrows, section labels,
-     chips and links keep their own voice against #20382a headings. */
-  --accent: #2e6b4e;          /* 5.75:1 on --bg, 6.31:1 on --panel */
-  --accent-deep: #23553d;     /* hover - white on it is 8.61:1 */
-  --accent-ink: #ffffff;      /* white on the accent (6.31:1) */
-  --green: #2e6b4e;           /* status / verified */
-  --green-ink: #2e6b4e;       /* 6.31:1 on --panel */
-  --shadow-rgb: 32 40 34;     /* warm green-black, not blue-slate */
-  --shadow: 0 1px 3px rgb(var(--shadow-rgb) / 0.05),
-    0 16px 36px -24px rgb(var(--shadow-rgb) / 0.12);
-  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
 
   /* Editorial reading width, shared by every section. */
-  --max: 1320px;
-  --radius: 12px;
-  --radius-sm: 8px;
-
-  /* Hero accent wash. 8% is the ceiling: faint text over it measures
-     4.64:1, and at 10% it lands exactly on the 4.5:1 line. */
-  --hero-wash: 8%;
-
-  /* Quiter on warm cream - 0.12 reads as smudging against a yellow base. */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+  --max: 1120px;
+  --green: var(--accent);
+  --green-ink: var(--accent);
+  --shadow: none;
+  --shadow-rgb: 20 25 35;
+  --grain: none;
+  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 36%, transparent);
+  --radius: 4px;
+  --radius-sm: 3px;
 
   /* Sticky-header height, used for anchor offsets and the nav dropdown.
      .header__inner is 44px of control + 2 x 10px padding, held at
@@ -83,34 +61,21 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-[data-theme="dark"] .hero__art {
-  opacity: 0.22;
-}
-
 [data-theme="dark"] {
-  --bg: #0b1210;              /* forest graphite base */
-  --bg-2: #101a16;
-  --panel: #14201b;           /* raised panel */
-  --ink: #edf5f0;             /* 15.1:1 on --panel */
-  --ink-soft: #c2d3c9;        /* 10.8:1 on --panel */
-  --muted: #9db0a5;           /* 7.34:1 on --panel */
-  --faint: #8a9c91;           /* 5.79:1 on --panel */
-  --line: #22322b;
-  --line-strong: #33463d;
-
-  /* Here acid mint IS the text colour: 11.8:1 on --panel. The button
-     text flips to near-black (13.5:1). */
-  --accent: #5bf2ae;          /* acid mint */
-  --accent-deep: #86f7c6;     /* hover */
-  --accent-ink: #06110c;
-  --green: #5bf2ae;
-  --green-ink: #5bf2ae;
-  --shadow-rgb: 0 0 0;
-  --shadow: 0 1px 3px rgb(0 0 0 / 0.5), 0 20px 36px -20px rgb(0 0 0 / 0.75);
-  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
-  --hero-wash: 12%;           /* accent still 10.3:1 over this */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.12'/%3E%3C/svg%3E");
   color-scheme: dark;
+  --bg: #15171c;
+  --bg-2: #20232b;
+  --panel: #20232b;
+  --ink: #f6f5f1;
+  --ink-soft: #d1d5df;
+  --muted: #b3bac7;
+  --faint: #aab3c3;
+  --line: #373c47;
+  --line-strong: #555d6d;
+  --accent: #99baff;
+  --accent-deep: #c1d5ff;
+  --accent-ink: #121722;
+
 }
 
 * {
@@ -573,277 +538,6 @@ main[tabindex="-1"]:focus-visible {
   transform: translateY(-6px) rotate(-45deg);
 }
 
-/* ================= Hero ================= */
-.hero {
-  position: relative;
-  /* The decorative line art bleeds 40px past the container's right edge;
-     clip it at the hero's own (full-width) bounds so that bleed can never
-     widen the page now that the container sits near the viewport edge. */
-  overflow-x: clip;
-  /* Heavier at the top than the bottom: the hero should read as a title
-     page, and .metrics adds its own 56px underneath. */
-  padding: var(--hero-pad-top) 0 var(--hero-pad-bottom);
-  scroll-margin-top: calc(-1 * var(--hero-pad-top));
-  /* A single soft accent wash, anchored top-right behind the profile card
-     and faded out well before the copy column, so no text sits on it. */
-  background-image: radial-gradient(
-    70% 60% at 78% 0%,
-    color-mix(in srgb, var(--accent) var(--hero-wash), transparent),
-    transparent 68%
-  );
-}
-
-.hero .container {
-  position: relative;
-}
-
-/* Neural-network line drawing - quiet schematic behind the profile card */
-.hero__art {
-  position: absolute;
-  top: -40px;
-  right: -40px;
-  width: 470px;
-  color: var(--faint);
-  opacity: 0.42;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.hero__art svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.hero__art-edges {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1;
-  opacity: 0.7;
-}
-
-.hero__art-nodes circle {
-  fill: var(--bg);
-  stroke: currentColor;
-  stroke-width: 1.4;
-}
-
-.hero__art-seed {
-  fill: var(--accent);
-  stroke: var(--accent);
-  stroke-width: 1.4;
-}
-
-.hero__grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  /* Same band as the card gutter - the two halves of one composition should
-     not sit further apart than two unrelated cards do. */
-  gap: var(--gap-card);
-  align-items: start;
-}
-
-.eyebrow {
-  margin: 0 0 var(--s6);
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.eyebrow::before {
-  content: "";
-  width: 26px;
-  height: 3px;
-  background: var(--accent);
-  flex: 0 0 auto;
-}
-
-/* Profile header lockup: portrait and name as one title block.
-   Squared and framed like a print rather than a round social avatar
-   (the navbar already carries the small round crop), on the site's own
-   radius token with a soft offset block of accent behind it. Same
-   fallback as .brand__mark: the accent tile with the "E" monogram sits
-   underneath, and the photo fades in over it when it loads. */
-.hero__heading {
-  display: flex;
-  /* Top-aligned, never centred: the portrait has a fixed height while the
-     title wraps to 3 lines on desktop, 1 on tablet and 2 on phones, so
-     centring made the name float a different distance below the photo's
-     top edge at every width (46px on tablet, 28px on phone). A shared
-     top edge is the one alignment that holds at all of them. */
-  align-items: flex-start;
-  gap: clamp(20px, 3vw, 32px);
-  /* s6, was s4: the tagline now sits inside this row, so the gap it used
-     to leave below itself belongs to the row instead. */
-  margin: 0 0 var(--s6);
-}
-
-/* Name and tagline share one left edge beside the portrait. Before, the
-   tagline restarted under the photo at the copy's left edge, so the text
-   column jumped 190px sideways between the name and the line under it. */
-.hero__headingText {
-  min-width: 0;
-}
-
-.hero__headingText .hero__sub {
-  margin: var(--s4) 0 0;
-}
-
-.hero__portrait {
-  position: relative;
-  overflow: hidden;
-  flex: 0 0 auto;
-  /* Optical alignment: the H1's box starts at its line box, a few pixels
-     above the first cap. Nudging the frame down 4px lines its top edge up
-     with the letters you actually see instead of the invisible box. */
-  margin-top: 4px;
-  width: clamp(112px, 13vw, 158px);
-  aspect-ratio: 4 / 5;
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius);
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-family: var(--serif);
-  font-weight: 700;
-  font-size: 2.6rem;
-  box-shadow: 0 0 0 1px var(--line-strong),
-    8px 8px 0 0 color-mix(in srgb, var(--accent) 16%, transparent);
-}
-
-.hero__photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 20%;
-  opacity: 0;
-  transition: opacity 300ms var(--ease);
-}
-
-.hero__photo.is-loaded {
-  opacity: 1;
-}
-
-.hero__title {
-  /* Bottom margin moved to .hero__heading - the gap below the lockup
-     belongs to the row, not to one of its two children. */
-  margin: 0;
-  min-width: 0;
-  font-family: var(--serif);
-  font-weight: 600;
-  /* Ramp eased from 7vw / 4.7rem: the title now shares its row with the
-     portrait, and at the old size the longest word would outgrow the
-     space left beside it at two-column widths. */
-  font-size: clamp(2.05rem, 5.8vw, 4.25rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.hero__title .dot {
-  color: var(--accent);
-}
-
-.hero__sub {
-  margin: 0 0 var(--s6);
-  font-family: var(--serif);
-  font-style: normal;
-  font-weight: 500;
-  font-size: clamp(1.02rem, 2.6vw, 1.5rem);
-  line-height: 1.4;
-  color: var(--ink-soft);
-  max-width: 26ch;
-}
-
-.hero__sub em {
-  color: var(--accent);
-  font-style: italic;
-}
-
-.lede {
-  margin: 0;
-  color: var(--muted);
-  font-size: clamp(0.98rem, 2.6vw, 1.06rem);
-  line-height: 1.62;
-  max-width: 56ch;
-}
-
-.hero__cta {
-  margin-top: var(--s6);
-  display: flex;
-  align-items: center;
-  gap: var(--s3);
-  flex-wrap: wrap;
-}
-
-/* Thin rule separates the two profile links from the two real actions on
-   wide desktop, so the row reads as 2 primary/1 secondary/2 tertiary
-   instead of 4 equals. Hidden at <=1100px, where it would force a wrap. */
-.hero__cta-divider {
-  width: 1px;
-  height: 22px;
-  background: var(--line-strong);
-  margin: 0 var(--s1);
-}
-
-/* Profile card */
-.profile {
-  position: relative;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-
-.profile__status {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 0 var(--s6);
-  padding: var(--s4) 0;
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--ink-soft);
-  border-bottom: 1px solid var(--line);
-  line-height: 1.5;
-}
-
-.statusDot {
-  flex: 0 0 auto;
-  width: 8px;
-  height: 8px;
-  margin-top: 6px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent);
-  animation: statusPulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes statusPulse {
-  0%, 100% {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 22%, transparent);
-  }
-  50% {
-    box-shadow: 0 0 0 7px color-mix(in srgb, var(--green) 6%, transparent);
-  }
-}
-
-.profile__list {
-  margin: 0;
-  padding: var(--s3) var(--s6) var(--s6);
-}
-
-.profile__row,
 .edu__row {
   display: grid;
   grid-template-columns: 100px 1fr;
@@ -874,93 +568,6 @@ main[tabindex="-1"]:focus-visible {
   font-weight: 550;
   color: var(--ink-soft);
   line-height: 1.6;
-}
-
-.profile__row dd a {
-  color: var(--accent);
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-}
-
-/* Metrics: one continuous, icon-led proof strip below the hero. */
-.metrics {
-  margin: var(--gap-zone) 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-
-.metric {
-  min-width: 0;
-  margin: 0;
-  padding: 28px 20px 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  background: transparent;
-  border: 0;
-}
-
-.metric:not(:last-child) {
-  border-right: 1px solid var(--line);
-}
-
-.metric__icon {
-  width: 50px;
-  height: 50px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 5%, var(--panel));
-}
-
-.metric__icon svg {
-  display: block;
-  width: 23px;
-  height: 23px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.metric__num {
-  display: block;
-  margin-top: var(--s3);
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 2rem;
-  line-height: 1;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.metric__label {
-  display: block;
-  margin: var(--s2) 0 0;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--ink-soft);
-  line-height: 1.4;
-}
-
-.metric__src {
-  display: block;
-  margin: 8px 0 0;
-  font-size: 0.72rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--faint);
-  line-height: 1.5;
 }
 
 /* ================= Sections ================= */
@@ -1366,9 +973,6 @@ main[tabindex="-1"]:focus-visible {
   gap: var(--gap-card);
 }
 
-/* Grid placement is explicit via .project--wide. A parity rule
-   (:last-child:nth-child(odd)) used to span the final card, but it silently
-   stopped matching when the card count changed - see the wide-card note below. */
 
 .project {
   background: var(--panel);
@@ -1383,41 +987,6 @@ main[tabindex="-1"]:focus-visible {
   overflow: hidden;
 }
 
-/* Schematic screenshot band at the top of every project card. */
-.project__media {
-  border-bottom: 1px solid var(--line);
-  background: var(--bg-2);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.project__media svg {
-  display: block;
-  width: 100%;
-  max-height: 220px;
-  height: auto;
-}
-
-.project__mediaNote {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-align: center;
-  padding: 6px var(--s4);
-  background: var(--bg-2);
-  border-bottom: 1px solid var(--line);
-}
-
-.project--wide .project__media .project__mediaNote {
-  border-top: 1px solid var(--line);
-  border-bottom: none;
-  margin-top: 0;
-}
-
-.project > :not(.project__media):not(.project__content),
 .project__content {
   padding-left: var(--pad-card);
   padding-right: var(--pad-card);
@@ -1530,49 +1099,6 @@ main[tabindex="-1"]:focus-visible {
 }
 
 /* Full-width team card: media beside content on desktop. */
-.project--wide {
-  display: grid;
-  grid-template-columns: minmax(300px, 40%) 1fr;
-  align-items: stretch;
-  /* Spans explicitly. This used to rely on
-     `:last-child:nth-child(odd)`, which silently stopped matching when a
-     fourth card was added - the card fell back to half a column and the
-     media column squeezed the illustration into crop. */
-  grid-column: 1 / -1;
-}
-
-.project--wide .project__media {
-  border-bottom: none;
-  border-right: 1px solid var(--line);
-  /* Centre the drawing vertically. It is a landscape 3-panel scene, so it
-     fits the column width and letterboxes into the spare height - the
-     letterbox is invisible because the art's own background matches
-     .project__media. Previously it was stretched with slice, which cropped
-     the phone and cut both side panels down to slivers. */
-  justify-content: center;
-}
-
-.project--wide .project__media svg {
-  width: 100%;
-  height: auto;
-  max-height: none;
-}
-
-.project--wide .project__content {
-  /* No top padding: .project--wide .project__head carries it. The two used
-     to stack, so wide cards opened with 64px while every other card opened
-     with 32. Bottom is 0 so .project__foot's own step is the only gap. */
-  padding: 0 var(--pad-card) 0;
-}
-
-.project--wide .project__head {
-  padding-top: var(--pad-card);
-}
-
-.project--wide .project__foot {
-  padding-top: 32px;
-}
-
 .project__title {
   margin: 0;
   font-family: var(--serif);
@@ -2335,58 +1861,6 @@ main[tabindex="-1"]:focus-visible {
   }
 }
 
-/* ================= Scroll reveal ================= */
-.reveal {
-  opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 640ms var(--ease), transform 640ms var(--ease);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* Gentle profile-aligned motion: network draws, nodes pop, seed pulses */
-.hero__art-edges path {
-  stroke-dasharray: 1200;
-  stroke-dashoffset: 1200;
-  animation: draw 1.7s var(--ease) 0.2s forwards;
-}
-
-.hero__art-nodes circle {
-  opacity: 0;
-  transform: scale(0.85);
-  transform-origin: center;
-  animation: nodeIn 0.45s var(--ease) forwards;
-}
-
-.hero__art-nodes circle:nth-child(1) { animation-delay: 0.35s; }
-.hero__art-nodes circle:nth-child(2) { animation-delay: 0.42s; }
-.hero__art-nodes circle:nth-child(3) { animation-delay: 0.48s; }
-.hero__art-nodes circle:nth-child(4) { animation-delay: 0.54s; }
-.hero__art-nodes circle:nth-child(5) { animation-delay: 0.60s; }
-.hero__art-nodes circle:nth-child(6) { animation-delay: 0.66s; }
-.hero__art-nodes circle:nth-child(7) { animation-delay: 0.72s; }
-.hero__art-nodes circle:nth-child(8) { animation-delay: 0.78s; }
-
-.hero__art-seed {
-  animation: seedPulse 3s ease-in-out 1.4s infinite;
-}
-
-@keyframes draw {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes nodeIn {
-  to { opacity: 1; transform: scale(1); }
-}
-
-@keyframes seedPulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.14); opacity: 0.92; }
-}
-
 /* ================= Reduced motion ================= */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -2400,23 +1874,6 @@ main[tabindex="-1"]:focus-visible {
     transition: none !important;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-  }
-
-  .hero__art-edges path {
-    stroke-dasharray: none !important;
-    stroke-dashoffset: 0 !important;
-    animation: none !important;
-  }
-
-  .hero__art-nodes circle,
-  .hero__art-seed {
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-  }
 }
 
 /* ================= Responsive ================= */
@@ -2443,15 +1900,11 @@ html:not(.js) .hero__photo {
 /* Switch the navigation before the full desktop row begins to wrap. */
 @media (max-width: 1100px) {
   /* Keep the decorative schematic from bleeding past the viewport edge. */
-  .hero__art {
-    display: none;
-  }
+
 
   /* In the narrow two-column hero (981-1100px) this 1px rule pushed the
      fourth action onto a second row. Keep all four on one line. */
-  .hero__cta-divider {
-    display: none;
-  }
+
 
   .navToggle {
     display: inline-flex;
@@ -2559,26 +2012,15 @@ html:not(.js) .hero__photo {
     --hero-pad-bottom: 48px;
   }
 
-  .hero__grid {
-    grid-template-columns: 1fr;
-    gap: var(--s8);
-  }
 
-  .metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
-  .metric:not(:last-child) {
-    border-right: 0;
-  }
 
-  .metric:nth-child(odd) {
-    border-right: 1px solid var(--line);
-  }
 
-  .metric:nth-child(-n + 2) {
-    border-bottom: 1px solid var(--line);
-  }
+
+
+
+
+
 
   .work__grid,
   .papers,
@@ -2600,26 +2042,13 @@ html:not(.js) .hero__photo {
   /* Below the two-column breakpoint every other card is full width. Wide
      cards stack here too, instead of keeping a cramped desktop media/content
      split that no other card on the page uses. */
-  .project--wide {
-    grid-template-columns: 1fr;
-  }
 
-  .project--wide .project__media {
-    border-right: none;
-    border-bottom: 1px solid var(--line);
-    justify-content: flex-start;
-  }
 
-  .project--wide .project__media svg {
-    max-height: 240px;
-    width: 100%;
-    height: auto;
-  }
 
-  .project--wide .project__media .project__mediaNote {
-    border-top: none;
-    border-bottom: 1px solid var(--line);
-  }
+
+
+
+
 
   .edu {
     grid-template-areas:
@@ -2683,19 +2112,11 @@ html:not(.js) .hero__photo {
   /* Phones keep the same profile header - photo beside the name - just
      smaller on both sides, so the title never has to squeeze or stack
      away from the portrait it belongs to. */
-  .hero__heading {
-    gap: var(--s4);
-  }
 
-  .hero__portrait {
-    width: clamp(88px, 26vw, 108px);
-    font-size: 1.9rem;
-  }
 
-  .hero__title {
-    font-size: clamp(1.9rem, 8.5vw, 2.6rem);
-    line-height: 1.08;
-  }
+
+
+
 
   .sec__title {
     line-height: 1.18;
@@ -2706,9 +2127,7 @@ html:not(.js) .hero__photo {
     line-height: 1.3;
   }
 
-  .hero__cta {
-    margin-top: var(--s6);
-  }
+
 
   .profile__row,
   .edu__row {
@@ -2736,10 +2155,6 @@ html:not(.js) .hero__photo {
     padding-bottom: var(--s6);
   }
 
-  .project > :not(.project__media):not(.project__content) {
-    padding-left: var(--s5);
-    padding-right: var(--s5);
-  }
 
   .project__content {
     padding-left: var(--s5);
@@ -2752,10 +2167,7 @@ html:not(.js) .hero__photo {
 
   /* The wide card's own wrapper must use the same phone gutter as the
      direct children of every other project card. */
-  .project--wide .project__content {
-    padding-left: var(--s5);
-    padding-right: var(--s5);
-  }
+
 
   .edu__card,
   .paper,
@@ -2771,42 +2183,19 @@ html:not(.js) .hero__photo {
     gap: var(--s5);
   }
 
-  .metrics {
-    margin-top: var(--s9);
-    gap: 0;
-  }
 
-  .metric {
-    padding: var(--s4) 10px;
-  }
 
-  .metric__icon {
-    width: 40px;
-    height: 40px;
-  }
 
-  .metric__icon svg {
-    width: 20px;
-    height: 20px;
-  }
 
-  .metric__num {
-    margin-top: var(--s2);
-    font-size: 1.7rem;
-  }
 
-  .metric__label {
-    margin-top: var(--s2);
-    line-height: 1.5;
-  }
 
-  .metric__src {
-    margin-top: 6px;
-    font-size: 0.75rem;
-    letter-spacing: 0;
-    text-transform: none;
-    line-height: 1.45;
-  }
+
+
+
+
+
+
+
 
   .timeline__item {
     grid-template-columns: 1fr;
@@ -2873,22 +2262,11 @@ html:not(.js) .hero__photo {
   }
 
   /* Two deliberate rows instead of a ragged three-row wrap at 320px. */
-  .hero__cta {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s2);
-  }
 
-  .hero__cta .btn {
-    width: 100%;
-    padding-inline: 10px;
-    font-size: 0.88rem;
-  }
 
-  .hero__cta .btn--quiet {
-    justify-content: flex-start;
-    padding-inline: 4px;
-  }
+
+
+
 
   /* The email address used to ellipsis at 320px. Keep the copy control as
      a 44px icon button and give the address the rest of the row. */
@@ -2944,6 +2322,19 @@ html:not(.js) .hero__photo {
     --hero-pad-top: 32px;
     --hero-pad-bottom: 32px;
     color-scheme: light;
+  --bg: #fbfaf7;
+  --bg-2: #f0efec;
+  --panel: #ffffff;
+  --ink: #191c23;
+  --ink-soft: #363c48;
+  --muted: #515967;
+  --faint: #59616e;
+  --line: #d8d9dc;
+  --line-strong: #b7bbc3;
+  --accent: #254eb8;
+  --accent-deep: #163987;
+  --accent-ink: #ffffff;
+
   }
 
   .header, .hero__art, .floatingContact, .toTop, .contact__copy, .footer__top { display: none !important; }
@@ -2953,7 +2344,7 @@ html:not(.js) .hero__photo {
   .section { padding: 32px 0 !important; scroll-margin-top: 0 !important; }
   .profile, .metric, .feature, .project, .edu__card, .contact__panel, .paper, .certs { box-shadow: none !important; border: 1px solid #dce7e0 !important; }
   /* The portrait's offset accent block is a screen flourish - paper gets a plain frame. */
-  .hero__portrait { box-shadow: 0 0 0 1px #dce7e0 !important; }
+
   /* Research entries are a ruled list now, not cards - keep the rule, drop the box. */
   .paper { border: none !important; border-top: 1px solid #dce7e0 !important; }
   a { color: #2e6b4e !important; }
@@ -2967,58 +2358,69 @@ html:not(.js) .hero__photo {
 }
 
 
-/* Screen surfaces: one edge, one radius, no stacked outlines. */
+/* The opening figure groups results by outcome, not run order. */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(48px, 7vw, 100px);
+  padding-block: clamp(48px, 7vw, 96px);
+}
+.intro h1 {
+  margin: 0 0 24px;
+  font: 600 clamp(2rem, 4.05vw, 3.55rem)/1.08 var(--serif);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.intro p { color: var(--ink-soft); margin: 0 0 16px; line-height: 1.65; }
+.intro > div > p:first-of-type { color: var(--ink); font-size: clamp(1.1rem, 1.5vw, 1.28rem); line-height: 1.5; }
+.intro a, .report summary { color: var(--accent); text-decoration: underline; text-underline-offset: .23em; text-decoration-thickness: 1px; }
+.intro a:hover { color: var(--accent-deep); text-decoration-thickness: 2px; }
+.introLinks { display: flex; flex-wrap: wrap; column-gap: 22px; margin-top: 20px; }
+.introLinks a, .pilot a { display: inline-flex; align-items: center; min-height: 44px; font-size: .94rem; font-weight: 600; }
+.pilot { margin: 0; border-top: 2px solid var(--ink); padding-top: 16px; min-width: 0; }
+.pilot figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap; font: 600 1.32rem/1.2 var(--serif); }
+.pilot figcaption span, .pilot b { font: 500 .82rem/1.5 ui-monospace, monospace; }
+.pilot p { font-size: .84rem; margin: 6px 0 20px; }
+.pilot ul { padding: 0; margin: 0; list-style: none; }
+.pilot li { display: grid; grid-template-columns: 8.2em 1fr 3ch; align-items: center; gap: 12px; font-size: .9rem; min-height: 34px; }
+.pilot li span { display: grid; grid-template-columns: repeat(8,1fr); gap: 4px; }
+.pilot i { display: inline-block; background: var(--line); height: 16px; }
+.pilot .hit { background: var(--accent); }
+.pilot .timeout { background: repeating-linear-gradient(135deg,transparent 0 3px,var(--muted) 3px 4px); border: 1px solid var(--muted); }
+.key { padding: 14px 0 10px; margin-top: 12px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .8rem; color: var(--ink-soft); }
+.key i { width: 10px; height: 10px; margin-right: 6px; }
+.report { margin-block: 16px; }
+.report summary { cursor: pointer; padding-block: 8px; }
 @media screen {
-  :root {
-    --shadow: 0 8px 28px -22px rgb(var(--shadow-rgb) / 0.24);
+  .theme, .header.is-scrolled { border: 0; box-shadow: none; background-color: var(--bg); }
+  .section { padding: 0 0 clamp(48px,7vw,92px); scroll-margin-top: 16px; }
+  .sec { border-top: 1px solid var(--line-strong); max-width: none; padding-top: 24px; margin-bottom: 26px; }
+  .sec__title { margin: 0; letter-spacing: -.035em; font-size: clamp(1.85rem,3vw,2.5rem); }
+  .feature, .project, .edu__card, .certs, .contact__panel, .paper {
+    background: transparent; border: none; border-radius: 0; box-shadow: none; padding-inline: 0;
   }
-  [data-theme="dark"] {
-    --shadow: 0 8px 28px -22px rgb(0 0 0 / 0.65);
-  }
-  .feature, .project, .edu__card, .contact__panel, .certs {
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-  }
-  .profile {
-    background: var(--panel);
-    border: 0;
-    box-shadow: none;
-  }
-  .profile__row { border-bottom: 0; padding-block: 10px; }
-  .profile__status { color: var(--ink); }
-  .hero__copy .lede a {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-  }
-  .hero__copy, .hero__aside { min-width: 0; }
-  .hero__title { text-wrap: balance; }
-  .metrics { background: transparent; box-shadow: none; }
-  .hero__portrait { box-shadow: none; border: 1px solid var(--line-strong); }
-  .hero__headingText .hero__sub { max-width: 32ch; line-height: 1.35; }
-  .metric__num { font-variant-numeric: tabular-nums; letter-spacing: -0.035em; }
-  .sec__title { letter-spacing: -0.025em; text-wrap: balance; }
-  .sec__lede, .lede { text-wrap: pretty; }
-  .btn { border-radius: var(--radius-sm); }
-  .btn:focus-visible, .nav a:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
-  }
+  .feature, .project, .project__content { padding: 0; }
+  .feature { max-width: 82ch; }
+  .feature__tag { display: none; }
+  .feature__head, .project .project__head { padding: 0; margin: 0 0 8px; }
+  .work__grid { gap: 40px 6%; }
+  .work__grid .project { border-top: 1px solid var(--line); padding-top: 24px; }
+  .work { gap: 40px; }
+  .result, .project__foot .result { background: transparent; border: none; padding: 0; }
+  .tags li { padding: 0; background: transparent; border: none; color: var(--muted); }
+  .tags li:not(:last-child)::after { content: " /"; color: var(--faint); margin-left: 5px; }
+  .paper + .paper { border-top: 1px solid var(--line); }
 }
-@media screen and (min-width: 1101px) {
-  .hero__grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
-  .hero__copy .lede { max-width: 60ch; }
+@media (max-width: 880px) {
+  .intro { grid-template-columns: minmax(0,1fr); gap: 32px; max-width: 640px; }
+  .intro h1 { font-size: clamp(1.9rem, 8vw, 3.2rem); }
 }
-@media screen and (max-width: 480px) {
-  .hero__headingText .hero__sub { font-size: 1.05rem; }
-  .hero__title { font-size: clamp(1.6rem, 7.6vw, 2.25rem); overflow-wrap: anywhere; }
-  .metric__num { font-size: clamp(1.65rem, 7vw, 2rem); }
+@media (max-width: 480px) {
+  .pilot li { font-size: .8rem; gap: 6px; }
+  .pilot li span { gap: 2px; }
+  .introLinks { column-gap: 16px; }
 }
-@media screen and (max-width: 359px) {
-  .hero__heading { flex-direction: column; }
-  .hero__title { font-size: 1.9rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+@media print {
+  .pilot { print-color-adjust: exact; }
 }
