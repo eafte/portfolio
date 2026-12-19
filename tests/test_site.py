@@ -136,7 +136,12 @@ class PortfolioTests(unittest.TestCase):
 
     def test_structured_data_and_sitemap_match_canonical_url(self):
         self.assertEqual(len(self.page.json_ld), 1)
-        person = json.loads(self.page.json_ld[0])
+        profile = json.loads(self.page.json_ld[0])
+        self.assertEqual(profile["@type"], "ProfilePage")
+        self.assertEqual(profile["url"], self.page.canonical)
+        person = profile["mainEntity"]
+        self.assertEqual(profile["mentions"]["author"]["@id"], person["@id"])
+        self.assertIn(urlsplit(profile["mentions"]["url"]).fragment, self.page.ids)
         self.assertEqual(person["@type"], "Person")
         self.assertEqual(person["url"], self.page.canonical)
 
