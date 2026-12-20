@@ -75,143 +75,42 @@
     });
   }
 
-  // ---------- Mobile navigation ----------
-  const navToggle = document.getElementById("navToggle");
-  const nav = document.getElementById("nav");
-
-  function setNavState(open) {
-    if (!nav || !navToggle) return;
-    nav.classList.toggle("is-open", open);
-    navToggle.setAttribute("aria-expanded", String(open));
-    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  }
-
-  function closeNav(returnFocus) {
-    if (!nav || !navToggle || !nav.classList.contains("is-open")) return;
-    setNavState(false);
-    if (returnFocus) navToggle.focus();
-  }
-
-  if (navToggle && nav) {
-    navToggle.addEventListener("click", () => {
-      const open = !nav.classList.contains("is-open");
-      setNavState(open);
-      if (open) nav.querySelector("a").focus();
-    });
-
-    nav.addEventListener("click", (ev) => {
-      const link = ev.target.closest("a[href^='#']");
-      if (!link) return;
-      const target = document.getElementById(link.getAttribute("href").slice(1));
-      closeNav(false);
-      if (!target) return;
-      // Closing the dropdown used to leave focus on a now-hidden link.
-      // Move it to the destination heading for keyboard and screen readers.
-      const heading = target.querySelector("h1, h2") || target;
-      heading.setAttribute("tabindex", "-1");
-      window.requestAnimationFrame(() => heading.focus({ preventScroll: true }));
-    });
-
-    document.addEventListener("click", (ev) => {
-      if (!nav.contains(ev.target) && !navToggle.contains(ev.target)) {
-        closeNav(false);
-      }
-    });
-
-    document.addEventListener("focusin", (event) => {
-      if (event.target !== navToggle && !nav.contains(event.target)) closeNav(false);
-    });
-
-    // Keyboard: Escape closes and returns focus to the trigger.
-    document.addEventListener("keydown", (ev) => {
-      if (ev.key === "Escape" || ev.key === "Esc") closeNav(true);
-    });
-
-    // Leaving mobile layout with the menu open would strand a hidden panel.
-    if (window.matchMedia) {
-      const desktop = window.matchMedia("(min-width: 1101px)");
-      const onChange = (event) => {
-        if (event.matches) closeNav(false);
-      };
-      if (desktop.addEventListener) desktop.addEventListener("change", onChange);
-      else if (desktop.addListener) desktop.addListener(onChange);
+  // Keep every section in the document for print, search and no-script access.
+  const sections = [...document.querySelectorAll("main > .section")];
+  const links = [...document.querySelectorAll("#index a")];
+  const pane = document.getElementById("content");
+  function showSection(initial) {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target === pane) {
+      pane.focus();
+      return;
     }
+    const current = target?.closest("main > .section") || sections[0];
+    for (const section of sections) section.hidden = section !== current;
+    for (const link of links) {
+      if (link.hash === "#" + current.id) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    if (target?.matches(".entry")) target.querySelector("details").open = true;
+    if (!target || target === document.body) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const destination = target === current ? pane : target;
+    destination.tabIndex = -1;
+    if (!initial) destination.focus({preventScroll: true});
+    destination.scrollIntoView({block: "start"});
   }
-
-  // ---------- Scroll controls ----------
-  const toTop = document.getElementById("toTop");
-  const motionPreference =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  if (toTop) {
-    let ticking = false;
-    const syncScrollControls = () => {
-      const showAfter = Math.max(window.innerHeight * 1.2, 600);
-      if (toTop) {
-        toTop.classList.toggle("is-visible", window.scrollY > showAfter);
+  window.addEventListener("hashchange", () => showSection(false));
+  for (const link of links) {
+    link.addEventListener("click", event => {
+      if (link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+        event.preventDefault();
+        showSection(false);
       }
-      ticking = false;
-    };
-    const requestSync = () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(syncScrollControls);
-    };
-    syncScrollControls();
-    window.addEventListener("scroll", requestSync, { passive: true });
-    window.addEventListener("resize", requestSync);
-  }
-
-  if (toTop) {
-    toTop.addEventListener("click", () => {
-      const behavior = motionPreference && motionPreference.matches ? "auto" : "smooth";
-      window.scrollTo({ top: 0, behavior });
-      // Keyboard users land back at the top of the document, not mid-page.
-      const brand = document.querySelector(".brand");
-      if (brand) brand.focus({ preventScroll: true });
     });
   }
-
-  // ---------- Navigation Scrollspy ----------
-  const navLinks = document.querySelectorAll(".nav a[href^='#']");
-  const navTargets = new Set(
-    Array.from(navLinks, (link) => link.getAttribute("href").slice(1))
-  );
-  // Only sections with a matching nav link drive the active state. Project,
-  // paper and education card IDs are deep-link targets, not nav targets;
-  // observing them used to clear the active link after a stack link was used.
-  const observedSections = Array.from(
-    document.querySelectorAll("section[id]")
-  ).filter((section) => navTargets.has(section.id));
-
-  if ("IntersectionObserver" in window && navLinks.length && observedSections.length) {
-    const navObserver = new IntersectionObserver(
-      (entries) => {
-        // If two adjacent sections touch the observation band, prefer the one
-        // nearest its upper edge rather than whichever callback arrives last.
-        const bandTop = window.innerHeight * 0.2;
-        const current = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) =>
-              Math.abs(a.boundingClientRect.top - bandTop) -
-              Math.abs(b.boundingClientRect.top - bandTop)
-          )[0];
-        if (!current) return;
-        const id = current.target.getAttribute("id");
-        navLinks.forEach((link) => {
-          const isCurrent = link.getAttribute("href") === `#${id}`;
-          link.classList.toggle("is-active", isCurrent);
-          // Announce the current section to assistive tech too, not just visually.
-          if (isCurrent) link.setAttribute("aria-current", "location");
-          else link.removeAttribute("aria-current");
-        });
-      },
-      { rootMargin: "-20% 0px -70% 0px" }
-    );
-
-    observedSections.forEach((sec) => navObserver.observe(sec));
-  }
+  showSection(true);
 
   // ---------- Print: expand disclosures ----------
   // A printed page cannot be clicked open, so print with every <details>
