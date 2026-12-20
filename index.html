@@ -37,7 +37,7 @@
     <meta name="twitter:image:alt" content="Md Eaftekhirul Islam, Software Engineering at Zhengzhou University">
     <link rel="canonical" href="https://eafte.github.io/portfolio/">
 
-    <link rel="stylesheet" href="styles.css?v=81">
+    <link rel="stylesheet" href="styles.css?v=82">
     <link rel="preload" as="image" href="assets/photo.jpg" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,8 +98,8 @@
             <a class="brand" href="#top" aria-label="Md Eaftekhirul Islam, back to top">eafte<span aria-hidden="true">.</span></a>
 
             <nav class="nav" id="nav" aria-label="Primary">
-                <a href="#work">Work</a>
-                <a href="#research">Research</a>
+                <a href="#work">Projects</a>
+                <a href="#research">Papers</a>
                 <a href="#skills">Skills</a>
                 <a href="#experience">Experience</a>
                 <a href="#education">Education</a>
@@ -135,7 +135,7 @@
                 <p class="location">Zhengzhou, China</p>
                 <h1 id="name">Md Eaftekhirul Islam</h1>
                 <p class="degree">Software engineering student at Zhengzhou University</p>
-                <p>I built <a href="#p-llm-guard-bench">LLM Guard Bench</a> to compare how language models respond to the same prompt. I’m studying what makes those comparisons trustworthy.</p>
+                <p>I build tools to test language models. My main project, <a href="#p-llm-guard-bench">LLM Guard Bench</a>, helps me trace a model’s score back to the individual responses behind it.</p>
                 <div class="introLinks">
                     <a href="Md-Eaftekhirul-Islam-CV.pdf?v=2" download>Download CV ↓</a>
                     <a href="https://github.com/eafte">GitHub ↗</a>
@@ -156,157 +156,143 @@
                 <div class="work">
                     <article class="feature" id="p-llm-guard-bench">
                         <div>
+                            <p class="category">AI evaluation</p>
                             <h3 class="feature__title">LLM Guard Bench</h3>
                             <p class="feature__tagline">Private research prototype</p>
                             <ul class="tags" aria-label="Tech stack"><li>Python</li><li>asyncio</li><li>SQLite</li><li>JSONL</li></ul>
                         </div>
                         <div class="case">
-                            <p>A refusal tells me how a model responded. A timeout tells me only that no answer arrived in time.</p>
-                            <p>My Python tool keeps those outcomes separate and saves each reply with its score so I can check the original response behind a result.</p>
-                            <p>In December 2026, 1,077 pytest cases passed. They check the software. I still need to measure how often the automated judge gets a verdict right.</p>
+                            <p>A model can refuse a prompt, or the request can time out. Only the first tells me how the model responded. I built the evaluator to keep those outcomes separate.</p>
+                            <p>In December 2026, 1,077 pytest cases passed. The accuracy of the automated judge still needs independent validation.</p>
                         </div>
                     </article>
 
                     <div class="work__grid">
                         <article class="project" id="p-ml-host-hardening">
-
-                            <div class="project__content">
+                            <p class="category">Linux security</p>
                             <h3 class="project__title">ML Host Hardening</h3>
-                            <p class="project__tagline">
-                                I put a FastAPI service behind nginx on an Ubuntu lab VM. The port count stayed the same, but clients could no longer reach the app directly.
-                            </p>
-                            <details class="project__more">
-                                <summary class="project__moreSummary"><span class="project__moreTitle">Implementation and results</span></summary>
-                                <ul class="bullets">
-                                    <li>The scan showed ports 22 and 8000 before the change and 22 and 80 afterwards.</li>
-                                    <li>The Lynis hardening index rose from 61 to 71</li>
-                                    <li>Live sysctl checks found two settings quietly overridden by apport and UFW</li>
-                                </ul>
-                            <ul class="tags" aria-label="Tech stack">
-                                <li>Ubuntu 24.04</li>
-                                <li>nginx</li>
-                                <li>FastAPI</li>
-                                <li>UFW</li>
-                                <li>systemd</li>
-                                <li>Lynis</li>
-                                <li>SSH</li>
-                            </ul>
-                                <p class="result">
-                                    <strong>Result:</strong> the systemd exposure score fell from 9.2 to 1.4. The lab still uses plain HTTP.
-                                </p>
-                            </details>
-                            <div class="project__foot">
-                            <div class="linksrow">
-                                    <a href="https://github.com/eafte/ml-host-hardening" target="_blank"
-                                        rel="noopener noreferrer">Repository ↗</a>
-                                    <a href="https://github.com/eafte/ml-host-hardening/blob/main/docs/REPORT.md" target="_blank"
-                                        rel="noopener noreferrer">Full report ↗</a>
-                                    <a href="https://github.com/eafte/ml-host-hardening/tree/main/docs/evidence" target="_blank"
-                                        rel="noopener noreferrer">Raw evidence ↗</a>
-                                </div>
-                            </div>
+                            <p class="project__tagline">I put a FastAPI service behind nginx on an Ubuntu lab VM. The port count stayed the same, but clients could no longer reach the app directly.</p>
+                            <div class="actions">
+                                <details class="project__more">
+                                    <summary class="project__moreSummary" aria-label="Details for ML Host Hardening">
+                                        <span class="project__moreTitle">Details</span>
+                                    </summary>
+                                    <ul class="bullets">
+                                        <li>The scan showed ports 22 and 8000 before the change and 22 and 80 afterwards.</li>
+                                        <li>The Lynis hardening index rose from 61 to 71</li>
+                                        <li>Live sysctl checks found two settings quietly overridden by apport and UFW</li>
+                                    </ul>
+                                    <ul class="tags" aria-label="Tech stack">
+                                        <li>Ubuntu 24.04</li>
+                                        <li>nginx</li>
+                                        <li>FastAPI</li>
+                                        <li>UFW</li>
+                                        <li>systemd</li>
+                                        <li>Lynis</li>
+                                        <li>SSH</li>
+                                    </ul>
+                                    <p class="result">
+                                        <strong>Result:</strong> the systemd exposure score fell from 9.2 to 1.4. The lab still uses plain HTTP.</p>
+                                    <div class="linksrow">
+                                        <a href="https://github.com/eafte/ml-host-hardening/blob/main/docs/REPORT.md" target="_blank" rel="noopener noreferrer">Full report ↗</a>
+                                        <a href="https://github.com/eafte/ml-host-hardening/tree/main/docs/evidence" target="_blank" rel="noopener noreferrer">Raw evidence ↗</a>
+                                    </div>
+                                </details>
+                                <a href="https://github.com/eafte/ml-host-hardening" target="_blank" rel="noopener noreferrer" aria-label="ML Host Hardening on GitHub">GitHub ↗</a>
                             </div>
                         </article>
 
                         <article class="project" id="p-electrical-supplier">
+                            <p class="category">Web application</p>
                             <h3 class="project__title">Electrical Supplier Website</h3>
-                            <p class="project__tagline">
-                                I built a catalog for MR INTERNATIONAL where buyers can request quotes and staff can manage products, brands and specifications.</p>
-                            <details class="project__more">
-                                <summary class="project__moreSummary"><span class="project__moreTitle">Implementation and results</span></summary>
-                                <ul class="bullets">
-                                    <li>Database for products, brands, categories, and quote requests, built with Prisma and SQLite</li>
-                                    <li>Admin area with signed JWT login, role-based add, edit, and delete access, and multi-file uploads</li>
-                                    <li>One Express server serves the API and the built React app on a single port</li>
-                                </ul>
-                            <ul class="tags" aria-label="Tech stack">
-                                <li>React</li>
-                                <li>Vite</li>
-                                <li>TypeScript</li>
-                                <li>Express</li>
-                                <li>Prisma</li>
-                                <li>SQLite</li>
-                            </ul>
-                                <p class="result">
-                                    <strong>Result:</strong> the catalog and quote requests share a SQLite database. A seeded copy supports local testing.
-                                </p>
-                            </details>
-                            <div class="project__foot">
-                            <div class="linksrow">
-                                    <a href="https://github.com/eafte/electrical-supplier-website" target="_blank"
-                                        rel="noopener noreferrer">Repository ↗</a>
-                                    <a href="https://github.com/eafte/electrical-supplier-website#quick-start"
-                                        target="_blank" rel="noopener noreferrer">Run locally ↗</a>
-                                    <a href="https://github.com/eafte/electrical-supplier-website/tree/main/backend/tests"
-                                        target="_blank" rel="noopener noreferrer">Tests ↗</a>
-                                </div>
+                            <p class="project__tagline">I built a catalog for MR INTERNATIONAL where buyers can request quotes and staff can manage products, brands and specifications.</p>
+                            <div class="actions">
+                                <details class="project__more">
+                                    <summary class="project__moreSummary" aria-label="Details for Electrical Supplier Website">
+                                        <span class="project__moreTitle">Details</span>
+                                    </summary>
+                                    <ul class="bullets">
+                                        <li>Database for products, brands, categories, and quote requests, built with Prisma and SQLite</li>
+                                        <li>Admin area with signed JWT login, role-based add, edit, and delete access, and multi-file uploads</li>
+                                        <li>One Express server serves the API and the built React app on a single port</li>
+                                    </ul>
+                                    <ul class="tags" aria-label="Tech stack">
+                                        <li>React</li>
+                                        <li>Vite</li>
+                                        <li>TypeScript</li>
+                                        <li>Express</li>
+                                        <li>Prisma</li>
+                                        <li>SQLite</li>
+                                    </ul>
+                                    <p class="result">
+                                        <strong>Result:</strong> the catalog and quote requests share a SQLite database. A seeded copy supports local testing.</p>
+                                    <div class="linksrow">
+                                        <a href="https://github.com/eafte/electrical-supplier-website#quick-start" target="_blank" rel="noopener noreferrer">Run locally ↗</a>
+                                        <a href="https://github.com/eafte/electrical-supplier-website/tree/main/backend/tests" target="_blank" rel="noopener noreferrer">Tests ↗</a>
+                                    </div>
+                                </details>
+                                <a href="https://github.com/eafte/electrical-supplier-website" target="_blank" rel="noopener noreferrer" aria-label="Electrical Supplier Website on GitHub">GitHub ↗</a>
                             </div>
                         </article>
 
                         <article class="project" id="p-iodex">
+                            <p class="category">Desktop software</p>
                             <h3 class="project__title">IODEX Expense Tracker</h3>
-                            <p class="project__tagline">
-                                A Python desktop expense tracker with automatic database migrations
-                                and unit tests.
-                            </p>
-                            <details class="project__more">
-                                <summary class="project__moreSummary"><span class="project__moreTitle">Implementation and results</span></summary>
-                                <ul class="bullets">
-                                    <li>Tkinter interface to add, edit, and follow expenses, with error handling</li>
-                                    <li>SQLite database inside the app, with automatic schema migrations and transactions</li>
-                                    <li>Pandas and Plotly charts, with CSV and JSON import and export</li>
-                                    <li>Supports time zone selection</li>
-                                </ul>
-                            <ul class="tags" aria-label="Tech stack">
-                                <li>Python</li>
-                                <li>Tkinter</li>
-                                <li>SQLite</li>
-                                <li>Pandas</li>
-                                <li>Plotly</li>
-                                <li>PyInstaller</li>
-                            </ul>
-                                <p class="result">
-                                    <strong>Result:</strong> database tests check totals by category and reject negative amounts and missing categories.
-                                </p>
-                            </details>
-                            <div class="project__foot">
-                            <div class="linksrow">
-                                    <a href="https://github.com/eafte/IODEX_Expense_Tracker" target="_blank"
-                                        rel="noopener noreferrer">Repository ↗</a>
-                                    <a href="https://github.com/eafte/IODEX_Expense_Tracker/blob/main/QUICKSTART.md"
-                                        target="_blank" rel="noopener noreferrer">Quickstart ↗</a>
-                                    <a href="https://github.com/eafte/IODEX_Expense_Tracker/blob/main/test_database.py"
-                                        target="_blank" rel="noopener noreferrer">Database tests ↗</a>
-                                </div>
+                            <p class="project__tagline">A Python desktop expense tracker with automatic database migrations and unit tests.</p>
+                            <div class="actions">
+                                <details class="project__more">
+                                    <summary class="project__moreSummary" aria-label="Details for IODEX Expense Tracker">
+                                        <span class="project__moreTitle">Details</span>
+                                    </summary>
+                                    <ul class="bullets">
+                                        <li>Tkinter interface to add, edit, and follow expenses, with error handling</li>
+                                        <li>SQLite database inside the app, with automatic schema migrations and transactions</li>
+                                        <li>Pandas and Plotly charts, with CSV and JSON import and export</li>
+                                        <li>Supports time zone selection</li>
+                                    </ul>
+                                    <ul class="tags" aria-label="Tech stack">
+                                        <li>Python</li>
+                                        <li>Tkinter</li>
+                                        <li>SQLite</li>
+                                        <li>Pandas</li>
+                                        <li>Plotly</li>
+                                        <li>PyInstaller</li>
+                                    </ul>
+                                    <p class="result">
+                                        <strong>Result:</strong> database tests check totals by category and reject negative amounts and missing categories.</p>
+                                    <div class="linksrow">
+                                        <a href="https://github.com/eafte/IODEX_Expense_Tracker/blob/main/QUICKSTART.md" target="_blank" rel="noopener noreferrer">Quickstart ↗</a>
+                                        <a href="https://github.com/eafte/IODEX_Expense_Tracker/blob/main/test_database.py" target="_blank" rel="noopener noreferrer">Database tests ↗</a>
+                                    </div>
+                                </details>
+                                <a href="https://github.com/eafte/IODEX_Expense_Tracker" target="_blank" rel="noopener noreferrer" aria-label="IODEX Expense Tracker on GitHub">GitHub ↗</a>
                             </div>
                         </article>
 
                         <article class="project" id="p-harmonycare">
-
-                            <div class="project__content">
-                                <h3 class="project__title">HarmonyCare</h3>
-                                <p class="project__tagline">
-                                    Android coursework prototype for older adults to send alerts and volunteers to respond.</p>
-                                
-                                <p class="project__roleline">
-                                    <strong>My role:</strong> I contributed to the architecture, testing and project documentation. Md Mahfujur Rahman Rakib wrote the application code.
-                                </p>
-                                <details class="project__more"><summary class="project__moreSummary"><span class="project__moreTitle">Technology</span></summary><ul class="tags" aria-label="Tech stack">
-                                    <li>Java</li>
-                                    <li>Android SDK 34</li>
-                                    <li>Room</li>
-                                    <li>MVVM</li>
-                                    <li>Material Design</li>
-                                    <li>AMap / OSMDroid</li>
-                                </ul></details>
-                                <div class="project__foot">
+                            <p class="category">Android · Team project</p>
+                            <h3 class="project__title">HarmonyCare</h3>
+                            <p class="project__tagline">I helped design and test a student app that connects older adults with volunteers during emergencies.</p>
+                            <div class="actions">
+                                <details class="project__more">
+                                    <summary class="project__moreSummary" aria-label="Details for HarmonyCare">
+                                        <span class="project__moreTitle">Details</span>
+                                    </summary>
+                                    <p class="project__roleline">
+                                        <strong>My role:</strong> I contributed to the architecture, testing and project documentation. Md Mahfujur Rahman Rakib wrote the application code.</p>
+                                    <ul class="tags" aria-label="Tech stack">
+                                        <li>Java</li>
+                                        <li>Android SDK 34</li>
+                                        <li>Room</li>
+                                        <li>MVVM</li>
+                                        <li>Material Design</li>
+                                        <li>AMap / OSMDroid</li>
+                                    </ul>
                                     <div class="linksrow">
-                                        <a href="https://github.com/eafte/HarmonyCare" target="_blank"
-                                            rel="noopener noreferrer">Repository ↗</a>
-                                        <a href="https://github.com/eafte/HarmonyCare/blob/main/PROJECT_STRUCTURE.md"
-                                            target="_blank" rel="noopener noreferrer">Project structure ↗</a>
+                                        <a href="https://github.com/eafte/HarmonyCare/blob/main/PROJECT_STRUCTURE.md" target="_blank" rel="noopener noreferrer">Project structure ↗</a>
                                     </div>
-                                </div>
+                                </details>
+                                <a href="https://github.com/eafte/HarmonyCare" target="_blank" rel="noopener noreferrer" aria-label="HarmonyCare on GitHub">GitHub ↗</a>
                             </div>
                         </article>
 
@@ -319,8 +305,8 @@
         <section class="section" id="research">
             <div class="container">
                 <header class="sec">
-                    <h2 class="sec__title">Research interests and coursework</h2>
-                    <p class="sec__lede">While writing about GPU memory limits, I focused on how to fit a model into the available hardware. For graduate study, I want to examine what those engineering choices mean for the reliability of the answers people receive.</p>
+                    <h2 class="sec__title">Course papers</h2>
+                    <p class="sec__lede">My paper on distributed inference led me to a question I want to pursue in graduate school. When we adapt a model to fit limited hardware, how do we check that its answers remain reliable?</p>
                 </header>
 
                 <div class="papers">
@@ -329,13 +315,11 @@
                             <span class="paper__course">High-Performance Computing</span>
                             <span class="paper__year">2026</span>
                         </div>
-                        <h3 class="paper__title">Distributed Inference Architectures for Generative AI</h3>
+                        <div class="paper__text"><h3 class="paper__title">Distributed Inference Architectures for Generative AI</h3>
                         <p class="paper__sub">Overcoming GPU memory bottlenecks in LLMs</p>
                         <p class="paper__body">
-                            Survey of tensor and pipeline parallelism for multi-GPU LLM inference,
-                            including KV-cache paging and attention scheduling and their effect on
-                            fragmentation and delay.
-                        </p>
+                            I compared tensor and pipeline parallelism and reviewed how KV-cache paging and attention scheduling affect memory use and delays.
+                        </p></div>
                     </article>
 
                     <article class="paper" id="r-cloud-native-security">
@@ -343,13 +327,11 @@
                             <span class="paper__course">New Technologies in Software Development</span>
                             <span class="paper__year">2026</span>
                         </div>
-                        <h3 class="paper__title">Cloud-Native Security: Protecting Modern Software Delivery in DevOps</h3>
+                        <div class="paper__text"><h3 class="paper__title">Cloud-Native Security: Protecting Modern Software Delivery in DevOps</h3>
                         <p class="paper__body">
-                            Essay on DevSecOps security using the CNCF 4C model (Cloud, Cluster,
-                            Container, Code), with Log4Shell (CVE-2021-44228) and tools such as
-                            Snyk, Aqua Security, HashiCorp Vault, and Open Policy Agent.
+                            Our group used the CNCF 4C model and the Log4Shell case to examine security across cloud infrastructure, clusters, containers and code.
                         </p>
-                        <p class="paper__meta">Group project · team lead</p>
+                        <p class="paper__meta">Group project · team lead</p></div>
                     </article>
 
                     <article class="paper" id="r-wine-classification">
@@ -357,12 +339,12 @@
                             <span class="paper__course">Introduction to Artificial Intelligence</span>
                             <span class="paper__year">2026</span>
                         </div>
-                        <h3 class="paper__title">A Comparative Analysis of Linear and Ensemble Architectures for Chemical Attribute-Based Wine Classification</h3>
+                        <div class="paper__text"><h3 class="paper__title">A Comparative Analysis of Linear and Ensemble Architectures for Chemical Attribute-Based Wine Classification</h3>
                         <p class="paper__body">
                             Logistic Regression versus Random Forest on the UCI Wine dataset (178
                             samples, 13 features; 80/20 split, standard scaling). Both scored 100%
                             on the small test set.
-                        </p>
+                        </p></div>
                     </article>
 
                     <article class="paper" id="r-stm32-voltmeter">
@@ -370,13 +352,13 @@
                             <span class="paper__course">Embedded Systems</span>
                             <span class="paper__year">2025</span>
                         </div>
-                        <h3 class="paper__title">Design and Simulation of a Digital Voltmeter using STM32</h3>
+                        <div class="paper__text"><h3 class="paper__title">Design and Simulation of a Digital Voltmeter using STM32</h3>
                         <p class="paper__sub">An automated data acquisition system using ADC, DMA, and USART</p>
                         <p class="paper__body">
                             Simulation of an STM32F103 voltmeter: TIM2 triggers the 12-bit ADC at 1
                             Hz, DMA stores the readings, and USART sends them to a virtual terminal.
                             No physical hardware.
-                        </p>
+                        </p></div>
                     </article>
                 </div>
             </div>
@@ -683,8 +665,6 @@
             <path d="M5 12l7-7 7 7"></path>
         </svg>
     </button>
-
-
 
     <script src="script.js?v=18"></script>
 </body>
